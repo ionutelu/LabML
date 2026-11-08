@@ -1,0 +1,6 @@
+{
+  "scaler": "minmax",
+  "log": false,
+  "variance": 0.95,
+  "n_clusters": 4
+}
