@@ -1,0 +1,16 @@
+# Lab 4 - what stays local:
+# venv, raw JPEGs (downloaded by run_all.py), cached image tensors (re-created automatically),
+# weights of all experiments (their sizes are logged in results/), output of `run_all.py --smoke`
+.venv/
+data/
+processed_data/*.pt
+models/
+models_smoke/
+results_smoke/
+__pycache__/
+*.pt
+
+# ...but these go into git (the repository root ignores *.csv)
+!results/*.csv
+!results/**/*.csv
+!results/final/own_model/final_model.pt
