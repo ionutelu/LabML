@@ -1,0 +1,134 @@
+{
+ "config": {
+  "exp_id": "I_combined_128_long",
+  "stage": "I",
+  "description": "winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px, 100 ep, patience 15",
+  "arch": "custom",
+  "n_conv": 5,
+  "pool": true,
+  "batchnorm": true,
+  "activation": "leaky_relu",
+  "hidden": [
+   64,
+   32
+  ],
+  "dropout": 0.5,
+  "rnn": "none",
+  "lr": 0.001,
+  "l1": 1e-06,
+  "l2": 0.0001,
+  "optimizer": "adam",
+  "aug": "full",
+  "img_size": 128,
+  "batch_size": 64,
+  "max_epochs": 100,
+  "patience": 15,
+  "amp": false,
+  "save_all_folds": true
+ },
+ "cv_f1_mean": 0.8393785042053855,
+ "cv_f1_std": 0.015646612466870876,
+ "cv_acc_mean": 0.8428993291352842,
+ "cv_val_loss_mean": 0.4559722602367401,
+ "oof_f1": 0.8395105017900782,
+ "oof_acc": 0.8428983648605323,
+ "best_epoch_mean": 59.2,
+ "epochs_run_mean": 74.2,
+ "train_time_total_s": 493.391820000008,
+ "time_total_s": 686.9155360000004,
+ "train_time_per_epoch_s": 1.3298970889488086,
+ "n_params": 1243781,
+ "size_mb": 4.763178825378418,
+ "n_folds": 5,
+ "device": "cuda",
+ "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "folds": [
+  {
+   "val_f1": 0.8290263212935205,
+   "val_acc": 0.8349358974358975,
+   "val_loss": 0.4736877977848053,
+   "best_epoch": 54,
+   "epochs_run": 69,
+   "stopped": "early_stopping",
+   "train_time_s": 91.6092682999988,
+   "total_time_s": 127.60080489999746
+  },
+  {
+   "val_f1": 0.865188494891704,
+   "val_acc": 0.8685897435897436,
+   "val_loss": 0.3962986171245575,
+   "best_epoch": 47,
+   "epochs_run": 62,
+   "stopped": "early_stopping",
+   "train_time_s": 82.06050240000513,
+   "total_time_s": 114.40783890000512
+  },
+  {
+   "val_f1": 0.8185040015643865,
+   "val_acc": 0.8205128205128205,
+   "val_loss": 0.5029493570327759,
+   "best_epoch": 66,
+   "epochs_run": 81,
+   "stopped": "early_stopping",
+   "train_time_s": 107.072953900004,
+   "total_time_s": 149.31490419999955
+  },
+  {
+   "val_f1": 0.841672155348626,
+   "val_acc": 0.844551282051282,
+   "val_loss": 0.48605287075042725,
+   "best_epoch": 79,
+   "epochs_run": 94,
+   "stopped": "early_stopping",
+   "train_time_s": 124.43477949999942,
+   "total_time_s": 173.47210929999983
+  },
+  {
+   "val_f1": 0.8425015479286906,
+   "val_acc": 0.8459069020866774,
+   "val_loss": 0.42087265849113464,
+   "best_epoch": 50,
+   "epochs_run": 65,
+   "stopped": "early_stopping",
+   "train_time_s": 88.21431590000066,
+   "total_time_s": 122.11987869999848
+  }
+ ],
+ "confusion_matrix": [
+  [
+   457,
+   31,
+   20,
+   2,
+   28
+  ],
+  [
+   21,
+   681,
+   14,
+   26,
+   21
+  ],
+  [
+   22,
+   24,
+   387,
+   12,
+   100
+  ],
+  [
+   18,
+   27,
+   9,
+   525,
+   15
+  ],
+  [
+   16,
+   15,
+   59,
+   10,
+   579
+  ]
+ ]
+}

@@ -1,0 +1,81 @@
+Config: {"exp_id": "I_combined_128_long", "stage": "I", "description": "winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px, 100 ep, patience 15", "arch": "custom", "n_conv": 5, "pool": true, "batchnorm": true, "activation": "leaky_relu", "hidden": [64, 32], "dropout": 0.5, "rnn": "none", "lr": 0.001, "l1": 1e-06, "l2": 0.0001, "optimizer": "adam", "aug": "full", "img_size": 128, "batch_size": 64, "max_epochs": 100, "patience": 15, "amp": false, "save_all_folds": true}
+
+===================================================================================================================
+Layer (type:depth-idx)                   Input Shape               Output Shape              Param #
+===================================================================================================================
+FlowerNet                                [1, 3, 128, 128]          [1, 5]                    --
+├─Sequential: 1-1                        [1, 3, 128, 128]          [1, 256, 4, 4]            --
+│    └─Conv2d: 2-1                       [1, 3, 128, 128]          [1, 32, 128, 128]         864
+│    └─BatchNorm2d: 2-2                  [1, 32, 128, 128]         [1, 32, 128, 128]         64
+│    └─LeakyReLU: 2-3                    [1, 32, 128, 128]         [1, 32, 128, 128]         --
+│    └─MaxPool2d: 2-4                    [1, 32, 128, 128]         [1, 32, 64, 64]           --
+│    └─Conv2d: 2-5                       [1, 32, 64, 64]           [1, 64, 64, 64]           18,432
+│    └─BatchNorm2d: 2-6                  [1, 64, 64, 64]           [1, 64, 64, 64]           128
+│    └─LeakyReLU: 2-7                    [1, 64, 64, 64]           [1, 64, 64, 64]           --
+│    └─MaxPool2d: 2-8                    [1, 64, 64, 64]           [1, 64, 32, 32]           --
+│    └─Conv2d: 2-9                       [1, 64, 32, 32]           [1, 128, 32, 32]          73,728
+│    └─BatchNorm2d: 2-10                 [1, 128, 32, 32]          [1, 128, 32, 32]          256
+│    └─LeakyReLU: 2-11                   [1, 128, 32, 32]          [1, 128, 32, 32]          --
+│    └─MaxPool2d: 2-12                   [1, 128, 32, 32]          [1, 128, 16, 16]          --
+│    └─Conv2d: 2-13                      [1, 128, 16, 16]          [1, 256, 16, 16]          294,912
+│    └─BatchNorm2d: 2-14                 [1, 256, 16, 16]          [1, 256, 16, 16]          512
+│    └─LeakyReLU: 2-15                   [1, 256, 16, 16]          [1, 256, 16, 16]          --
+│    └─MaxPool2d: 2-16                   [1, 256, 16, 16]          [1, 256, 8, 8]            --
+│    └─Conv2d: 2-17                      [1, 256, 8, 8]            [1, 256, 8, 8]            589,824
+│    └─BatchNorm2d: 2-18                 [1, 256, 8, 8]            [1, 256, 8, 8]            512
+│    └─LeakyReLU: 2-19                   [1, 256, 8, 8]            [1, 256, 8, 8]            --
+│    └─MaxPool2d: 2-20                   [1, 256, 8, 8]            [1, 256, 4, 4]            --
+├─Sequential: 1-2                        [1, 4096]                 [1, 5]                    --
+│    └─Linear: 2-21                      [1, 4096]                 [1, 64]                   262,144
+│    └─BatchNorm1d: 2-22                 [1, 64]                   [1, 64]                   128
+│    └─LeakyReLU: 2-23                   [1, 64]                   [1, 64]                   --
+│    └─Dropout: 2-24                     [1, 64]                   [1, 64]                   --
+│    └─Linear: 2-25                      [1, 64]                   [1, 32]                   2,048
+│    └─BatchNorm1d: 2-26                 [1, 32]                   [1, 32]                   64
+│    └─LeakyReLU: 2-27                   [1, 32]                   [1, 32]                   --
+│    └─Dropout: 2-28                     [1, 32]                   [1, 32]                   --
+│    └─Linear: 2-29                      [1, 32]                   [1, 5]                    165
+===================================================================================================================
+Total params: 1,243,781
+Trainable params: 1,243,781
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 278.66
+===================================================================================================================
+Input size (MB): 0.20
+Forward/backward pass size (MB): 15.99
+Params size (MB): 4.98
+Estimated Total Size (MB): 21.16
+===================================================================================================================
+
+Forward-hook trace (layer, type, output shape, parameters):
+  features.0                   Conv2d         (1, 32, 128, 128)               864
+  features.1                   BatchNorm2d    (1, 32, 128, 128)                64
+  features.2                   LeakyReLU      (1, 32, 128, 128)                 0
+  features.3                   MaxPool2d      (1, 32, 64, 64)                   0
+  features.4                   Conv2d         (1, 64, 64, 64)              18,432
+  features.5                   BatchNorm2d    (1, 64, 64, 64)                 128
+  features.6                   LeakyReLU      (1, 64, 64, 64)                   0
+  features.7                   MaxPool2d      (1, 64, 32, 32)                   0
+  features.8                   Conv2d         (1, 128, 32, 32)             73,728
+  features.9                   BatchNorm2d    (1, 128, 32, 32)                256
+  features.10                  LeakyReLU      (1, 128, 32, 32)                  0
+  features.11                  MaxPool2d      (1, 128, 16, 16)                  0
+  features.12                  Conv2d         (1, 256, 16, 16)            294,912
+  features.13                  BatchNorm2d    (1, 256, 16, 16)                512
+  features.14                  LeakyReLU      (1, 256, 16, 16)                  0
+  features.15                  MaxPool2d      (1, 256, 8, 8)                    0
+  features.16                  Conv2d         (1, 256, 8, 8)              589,824
+  features.17                  BatchNorm2d    (1, 256, 8, 8)                  512
+  features.18                  LeakyReLU      (1, 256, 8, 8)                    0
+  features.19                  MaxPool2d      (1, 256, 4, 4)                    0
+  classifier.0                 Linear         (1, 64)                     262,144
+  classifier.1                 BatchNorm1d    (1, 64)                         128
+  classifier.2                 LeakyReLU      (1, 64)                           0
+  classifier.3                 Dropout        (1, 64)                           0
+  classifier.4                 Linear         (1, 32)                       2,048
+  classifier.5                 BatchNorm1d    (1, 32)                          64
+  classifier.6                 LeakyReLU      (1, 32)                           0
+  classifier.7                 Dropout        (1, 32)                           0
+  classifier.8                 Linear         (1, 5)                          165
+
+Total parameters: 1,243,781

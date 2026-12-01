@@ -1,0 +1,133 @@
+{
+ "config": {
+  "exp_id": "A_conv2_pool",
+  "stage": "A",
+  "description": "2 conv layers + max pooling",
+  "arch": "custom",
+  "n_conv": 2,
+  "pool": true,
+  "batchnorm": true,
+  "activation": "relu",
+  "hidden": [
+   256
+  ],
+  "dropout": 0.3,
+  "rnn": "none",
+  "lr": 0.001,
+  "l1": 0.0,
+  "l2": 0.0,
+  "optimizer": "adam",
+  "aug": "full",
+  "img_size": 64,
+  "batch_size": 64,
+  "max_epochs": 60,
+  "patience": 8,
+  "amp": false,
+  "save_all_folds": false
+ },
+ "cv_f1_mean": 0.7184224852626342,
+ "cv_f1_std": 0.016042597995551085,
+ "cv_acc_mean": 0.7245848252870725,
+ "cv_val_loss_mean": 0.7304922819137574,
+ "oof_f1": 0.7187026135875442,
+ "oof_acc": 0.7245912151330555,
+ "best_epoch_mean": 14.4,
+ "epochs_run_mean": 22.4,
+ "train_time_total_s": 34.416307100094855,
+ "time_total_s": 45.44000189995859,
+ "train_time_per_epoch_s": 0.30728845625084694,
+ "n_params": 4215589,
+ "size_mb": 16.089831352233887,
+ "n_folds": 5,
+ "device": "cuda",
+ "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "folds": [
+  {
+   "val_f1": 0.709000035196077,
+   "val_acc": 0.717948717948718,
+   "val_loss": 0.7431062459945679,
+   "best_epoch": 9,
+   "epochs_run": 17,
+   "stopped": "early_stopping",
+   "train_time_s": 5.686903200054076,
+   "total_time_s": 7.409673800051678
+  },
+  {
+   "val_f1": 0.7443403565385815,
+   "val_acc": 0.7532051282051282,
+   "val_loss": 0.627630889415741,
+   "best_epoch": 20,
+   "epochs_run": 28,
+   "stopped": "early_stopping",
+   "train_time_s": 9.266570899926592,
+   "total_time_s": 12.090196199947968
+  },
+  {
+   "val_f1": 0.7272004439278736,
+   "val_acc": 0.7291666666666666,
+   "val_loss": 0.7716048955917358,
+   "best_epoch": 22,
+   "epochs_run": 30,
+   "stopped": "early_stopping",
+   "train_time_s": 8.693149300001096,
+   "total_time_s": 11.587884599983227
+  },
+  {
+   "val_f1": 0.7138443842845794,
+   "val_acc": 0.717948717948718,
+   "val_loss": 0.7594999074935913,
+   "best_epoch": 15,
+   "epochs_run": 23,
+   "stopped": "early_stopping",
+   "train_time_s": 6.662975899991579,
+   "total_time_s": 8.899188399780542
+  },
+  {
+   "val_f1": 0.6977272063660588,
+   "val_acc": 0.7046548956661316,
+   "val_loss": 0.7506194710731506,
+   "best_epoch": 6,
+   "epochs_run": 14,
+   "stopped": "early_stopping",
+   "train_time_s": 4.106707800121512,
+   "total_time_s": 5.453058900195174
+  }
+ ],
+ "confusion_matrix": [
+  [
+   385,
+   73,
+   27,
+   17,
+   36
+  ],
+  [
+   58,
+   599,
+   20,
+   54,
+   32
+  ],
+  [
+   47,
+   43,
+   303,
+   19,
+   133
+  ],
+  [
+   21,
+   51,
+   20,
+   474,
+   28
+  ],
+  [
+   37,
+   41,
+   75,
+   27,
+   499
+  ]
+ ]
+}

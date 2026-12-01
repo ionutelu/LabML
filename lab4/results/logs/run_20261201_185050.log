@@ -1,0 +1,81 @@
+18:50:51  Lab 4 run | steps ['prep', 'grid', 'combined', 'final', 'benchmark', 'bonus'] | device cuda | smoke False | log run_20261201_185050.log
+18:50:51  Hardware: {"os": "Windows 11", "python": "3.12.10", "torch": "2.11.0+cu128", "cpu": "Intel(R) Core(TM) i9-14900HX", "cpu_threads": 24, "cuda_available": true, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "gpu_memory_gb": 8.0, "cuda_version": "12.8", "cudnn_version": 91900}
+18:50:51  Resizing 3670 images to 128x128 ...
+18:51:00  Saved flowers_128.pt (172 MB)
+18:51:01  Data ready: 3670 images, 3119 CV / 551 test
+18:51:01  == step prep finished in 0.2 min ==
+18:51:01  == Stage BASE - Baseline: 1 experiments, 0 already done, 1 to run ==
+18:51:01  [1/1] BASE  (baseline)
+18:51:13      fold 0: val macro-F1 0.7434  acc 0.7452  best epoch 11/19 (early_stopping)  10s
+18:51:24      fold 1: val macro-F1 0.7805  acc 0.7837  best epoch 15/23 (early_stopping)  11s
+18:51:34      fold 2: val macro-F1 0.7375  acc 0.7420  best epoch 12/20 (early_stopping)  10s
+18:51:50      fold 3: val macro-F1 0.7666  acc 0.7676  best epoch 27/35 (early_stopping)  16s
+18:51:58      fold 4: val macro-F1 0.7499  acc 0.7544  best epoch 10/18 (early_stopping)  9s
+18:52:01    -> CV macro-F1 0.7556 +- 0.0158 | 2,192,421 params | 8.4 MB | 55s
+18:52:01    elapsed 1.0 min, estimated remaining for this step 0.0 min
+18:52:01  == Stage A - Convolution layers and pooling: 9 experiments, 0 already done, 9 to run ==
+18:52:01  [1/9] A_conv0  (0 conv layers = MLP on raw pixels)
+18:52:08      fold 0: val macro-F1 0.5109  acc 0.5192  best epoch 23/31 (early_stopping)  7s
+18:52:17      fold 1: val macro-F1 0.5385  acc 0.5465  best epoch 35/43 (early_stopping)  10s
+18:52:29      fold 2: val macro-F1 0.5674  acc 0.5721  best epoch 53/60 (max_epochs)  12s
+18:52:40      fold 3: val macro-F1 0.5709  acc 0.5769  best epoch 45/53 (early_stopping)  11s
+18:52:52      fold 4: val macro-F1 0.5900  acc 0.5939  best epoch 48/56 (early_stopping)  12s
+18:52:54    -> CV macro-F1 0.5555 +- 0.0277 | 3,147,525 params | 12.0 MB | 51s
+18:52:54    elapsed 0.9 min, estimated remaining for this step 7.1 min
+18:52:54  [2/9] A_conv1_pool  (1 conv layers + max pooling)
+18:53:06      fold 0: val macro-F1 0.6886  acc 0.6923  best epoch 23/31 (early_stopping)  12s
+18:53:26      fold 1: val macro-F1 0.7195  acc 0.7228  best epoch 38/46 (early_stopping)  19s
+18:53:41      fold 2: val macro-F1 0.6793  acc 0.6859  best epoch 29/37 (early_stopping)  16s
+18:53:54      fold 3: val macro-F1 0.6684  acc 0.6747  best epoch 25/33 (early_stopping)  13s
+18:54:03      fold 4: val macro-F1 0.6683  acc 0.6693  best epoch 17/25 (early_stopping)  9s
+18:54:05    -> CV macro-F1 0.6848 +- 0.0189 | 8,391,333 params | 32.0 MB | 69s
+18:54:05    elapsed 2.1 min, estimated remaining for this step 7.2 min
+18:54:05  [3/9] A_conv2_pool  (2 conv layers + max pooling)
+18:54:12      fold 0: val macro-F1 0.7090  acc 0.7179  best epoch 9/17 (early_stopping)  7s
+18:54:24      fold 1: val macro-F1 0.7443  acc 0.7532  best epoch 20/28 (early_stopping)  12s
+18:54:36      fold 2: val macro-F1 0.7272  acc 0.7292  best epoch 22/30 (early_stopping)  12s
+18:54:45      fold 3: val macro-F1 0.7138  acc 0.7179  best epoch 15/23 (early_stopping)  9s
+18:54:50      fold 4: val macro-F1 0.6977  acc 0.7047  best epoch 6/14 (early_stopping)  5s
+18:54:52    -> CV macro-F1 0.7184 +- 0.0160 | 4,215,589 params | 16.1 MB | 45s
+18:54:52    elapsed 2.9 min, estimated remaining for this step 5.7 min
+18:54:52  [4/9] A_conv4_pool  (4 conv layers + max pooling)
+18:55:02      fold 0: val macro-F1 0.7090  acc 0.7292  best epoch 14/22 (early_stopping)  10s
+18:55:14      fold 1: val macro-F1 0.7919  acc 0.7933  best epoch 18/26 (early_stopping)  12s
+18:55:25      fold 2: val macro-F1 0.7628  acc 0.7660  best epoch 16/24 (early_stopping)  11s
+18:55:42      fold 3: val macro-F1 0.7729  acc 0.7724  best epoch 28/36 (early_stopping)  16s
+18:55:50      fold 4: val macro-F1 0.7727  acc 0.7737  best epoch 10/18 (early_stopping)  8s
+18:55:51    -> CV macro-F1 0.7618 +- 0.0281 | 1,439,269 params | 5.5 MB | 58s
+18:55:52    elapsed 3.8 min, estimated remaining for this step 4.8 min
+18:55:52  [5/9] A_conv5_pool  (5 conv layers + max pooling)
+18:56:03      fold 0: val macro-F1 0.7671  acc 0.7708  best epoch 14/22 (early_stopping)  11s
+18:56:21      fold 1: val macro-F1 0.7933  acc 0.7917  best epoch 27/35 (early_stopping)  19s
+18:56:36      fold 2: val macro-F1 0.7626  acc 0.7660  best epoch 16/24 (early_stopping)  14s
+18:56:55      fold 3: val macro-F1 0.7862  acc 0.7869  best epoch 23/31 (early_stopping)  19s
+18:57:12      fold 4: val macro-F1 0.7731  acc 0.7753  best epoch 20/28 (early_stopping)  17s
+18:57:14    -> CV macro-F1 0.7764 +- 0.0116 | 2,029,605 params | 7.8 MB | 80s
+18:57:14    elapsed 5.2 min, estimated remaining for this step 4.2 min
+18:57:14  [6/9] A_conv6_pool  (6 conv layers + max pooling)
+18:57:31      fold 0: val macro-F1 0.7771  acc 0.7821  best epoch 18/26 (early_stopping)  16s
+18:57:56      fold 1: val macro-F1 0.8250  acc 0.8285  best epoch 33/41 (early_stopping)  26s
+18:58:07      fold 2: val macro-F1 0.7045  acc 0.7115  best epoch 9/17 (early_stopping)  11s
+18:58:31      fold 3: val macro-F1 0.7748  acc 0.7740  best epoch 30/38 (early_stopping)  24s
+18:58:47      fold 4: val macro-F1 0.7529  acc 0.7544  best epoch 16/24 (early_stopping)  16s
+18:58:49    -> CV macro-F1 0.7669 +- 0.0391 | 2,619,941 params | 10.0 MB | 92s
+18:58:49    elapsed 6.8 min, estimated remaining for this step 3.4 min
+18:58:49  [7/9] A_conv1_nopool  (1 conv layers, no pooling)
+18:59:20      fold 0: val macro-F1 0.6709  acc 0.6811  best epoch 33/41 (early_stopping)  30s
+18:59:45      fold 1: val macro-F1 0.6795  acc 0.6859  best epoch 23/31 (early_stopping)  25s
+19:00:15      fold 2: val macro-F1 0.6672  acc 0.6699  best epoch 29/37 (early_stopping)  30s
+19:00:38      fold 3: val macro-F1 0.6497  acc 0.6506  best epoch 21/29 (early_stopping)  23s
+19:01:13      fold 4: val macro-F1 0.6678  acc 0.6774  best epoch 33/41 (early_stopping)  34s
+19:01:15    -> CV macro-F1 0.6670 +- 0.0097 | 33,557,157 params | 128.0 MB | 142s
+19:01:15    elapsed 9.2 min, estimated remaining for this step 2.6 min
+19:01:15  [8/9] A_conv2_nopool  (2 conv layers, no pooling)
+19:02:24      fold 0: val macro-F1 0.7197  acc 0.7276  best epoch 33/41 (early_stopping)  69s
+19:03:14      fold 1: val macro-F1 0.7086  acc 0.7115  best epoch 21/29 (early_stopping)  49s
+19:03:50      fold 2: val macro-F1 0.6634  acc 0.6651  best epoch 13/21 (early_stopping)  36s
+19:04:31      fold 3: val macro-F1 0.6950  acc 0.6987  best epoch 16/24 (early_stopping)  41s
+19:05:13      fold 4: val macro-F1 0.7029  acc 0.7063  best epoch 16/24 (early_stopping)  41s
+19:05:15    -> CV macro-F1 0.6979 +- 0.0191 | 67,130,149 params | 256.1 MB | 235s
+19:05:15    elapsed 13.2 min, estimated remaining for this step 1.7 min
+19:05:15  [9/9] A_conv3_nopool  (3 conv layers, no pooling)

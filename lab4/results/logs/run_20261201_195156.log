@@ -1,0 +1,450 @@
+19:51:58  Lab 4 run | steps ['prep', 'grid', 'combined', 'final', 'benchmark', 'bonus'] | device cuda | smoke False | log run_20261201_195156.log
+19:51:58  Hardware: {"os": "Windows 11", "python": "3.12.10", "torch": "2.11.0+cu128", "cpu": "Intel(R) Core(TM) i9-14900HX", "cpu_threads": 24, "cuda_available": true, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "gpu_memory_gb": 8.0, "cuda_version": "12.8", "cudnn_version": 91900}
+19:51:58  Data ready: 3670 images, 3119 CV / 551 test
+19:51:58  == step prep finished in 0.0 min ==
+19:51:58  == Stage BASE - Baseline: 1 experiments, 1 already done, 0 to run ==
+19:51:58  == Stage A - Convolution layers and pooling: 9 experiments, 8 already done, 1 to run ==
+19:51:58  [1/1] A_conv3_nopool  (3 conv layers, no pooling)
+19:53:54      fold 0: val macro-F1 0.7342  acc 0.7388  best epoch 23/31 (early_stopping)  113s
+19:55:47      fold 1: val macro-F1 0.7622  acc 0.7660  best epoch 23/31 (early_stopping)  112s
+19:57:21      fold 2: val macro-F1 0.7131  acc 0.7179  best epoch 18/26 (early_stopping)  94s
+19:59:21      fold 3: val macro-F1 0.7225  acc 0.7228  best epoch 25/33 (early_stopping)  119s
+20:00:54      fold 4: val macro-F1 0.7242  acc 0.7303  best epoch 17/25 (early_stopping)  92s
+20:00:56    -> CV macro-F1 0.7312 +- 0.0169 | 134,312,997 params | 512.4 MB | 530s
+20:00:57    elapsed 9.0 min, estimated remaining for this step 0.0 min
+20:00:57  == Stage B - Hidden dense layers and neurons: 11 experiments, 0 already done, 11 to run ==
+20:00:57  [1/11] B_h1_64  (hidden layers 64)
+20:01:10      fold 0: val macro-F1 0.7561  acc 0.7596  best epoch 25/33 (early_stopping)  13s
+20:01:26      fold 1: val macro-F1 0.8142  acc 0.8157  best epoch 33/41 (early_stopping)  16s
+20:01:41      fold 2: val macro-F1 0.7439  acc 0.7468  best epoch 29/37 (early_stopping)  15s
+20:01:50      fold 3: val macro-F1 0.7149  acc 0.7196  best epoch 15/23 (early_stopping)  9s
+20:02:02      fold 4: val macro-F1 0.7619  acc 0.7640  best epoch 20/28 (early_stopping)  11s
+20:02:03    -> CV macro-F1 0.7582 +- 0.0324 | 618,213 params | 2.4 MB | 65s
+20:02:03    elapsed 1.1 min, estimated remaining for this step 11.1 min
+20:02:03  [2/11] B_h1_128  (hidden layers 128)
+20:02:11      fold 0: val macro-F1 0.7481  acc 0.7516  best epoch 11/19 (early_stopping)  8s
+20:02:23      fold 1: val macro-F1 0.7837  acc 0.7853  best epoch 23/31 (early_stopping)  12s
+20:02:31      fold 2: val macro-F1 0.7234  acc 0.7308  best epoch 12/20 (early_stopping)  8s
+20:02:40      fold 3: val macro-F1 0.7088  acc 0.7115  best epoch 13/21 (early_stopping)  9s
+20:02:52      fold 4: val macro-F1 0.7702  acc 0.7737  best epoch 20/28 (early_stopping)  12s
+20:02:53    -> CV macro-F1 0.7469 +- 0.0279 | 1,142,949 params | 4.4 MB | 48s
+20:02:53    elapsed 1.9 min, estimated remaining for this step 8.8 min
+20:02:53  [3/11] B_h1_512  (hidden layers 512)
+20:03:03      fold 0: val macro-F1 0.7371  acc 0.7420  best epoch 14/22 (early_stopping)  10s
+20:03:13      fold 1: val macro-F1 0.7664  acc 0.7676  best epoch 15/23 (early_stopping)  10s
+20:03:22      fold 2: val macro-F1 0.7327  acc 0.7372  best epoch 12/20 (early_stopping)  9s
+20:03:35      fold 3: val macro-F1 0.7512  acc 0.7532  best epoch 22/30 (early_stopping)  13s
+20:03:45      fold 4: val macro-F1 0.7499  acc 0.7528  best epoch 13/21 (early_stopping)  9s
+20:03:46    -> CV macro-F1 0.7475 +- 0.0118 | 4,291,365 params | 16.4 MB | 51s
+20:03:46    elapsed 2.8 min, estimated remaining for this step 7.5 min
+20:03:46  [4/11] B_h2_64  (hidden layers 64-32)
+20:04:02      fold 0: val macro-F1 0.7585  acc 0.7628  best epoch 31/39 (early_stopping)  16s
+20:04:18      fold 1: val macro-F1 0.8080  acc 0.8109  best epoch 33/41 (early_stopping)  16s
+20:04:27      fold 2: val macro-F1 0.7296  acc 0.7340  best epoch 13/21 (early_stopping)  8s
+20:04:41      fold 3: val macro-F1 0.7525  acc 0.7532  best epoch 26/34 (early_stopping)  14s
+20:04:55      fold 4: val macro-F1 0.7710  acc 0.7769  best epoch 26/34 (early_stopping)  14s
+20:04:56    -> CV macro-F1 0.7639 +- 0.0258 | 620,165 params | 2.4 MB | 68s
+20:04:56    elapsed 4.0 min, estimated remaining for this step 7.0 min
+20:04:56  [5/11] B_h2_128  (hidden layers 128-64)
+20:05:05      fold 0: val macro-F1 0.7365  acc 0.7436  best epoch 14/22 (early_stopping)  9s
+20:05:13      fold 1: val macro-F1 0.7789  acc 0.7821  best epoch 11/19 (early_stopping)  8s
+20:05:23      fold 2: val macro-F1 0.7093  acc 0.7163  best epoch 16/24 (early_stopping)  10s
+20:05:35      fold 3: val macro-F1 0.7261  acc 0.7308  best epoch 22/30 (early_stopping)  12s
+20:05:46      fold 4: val macro-F1 0.7708  acc 0.7769  best epoch 17/25 (early_stopping)  10s
+20:05:47    -> CV macro-F1 0.7443 +- 0.0265 | 1,150,949 params | 4.4 MB | 49s
+20:05:47    elapsed 4.8 min, estimated remaining for this step 5.8 min
+20:05:47  [6/11] B_h2_256  (hidden layers 256-128)
+20:05:55      fold 0: val macro-F1 0.7481  acc 0.7484  best epoch 11/19 (early_stopping)  8s
+20:06:11      fold 1: val macro-F1 0.7867  acc 0.7885  best epoch 30/38 (early_stopping)  16s
+20:06:21      fold 2: val macro-F1 0.7421  acc 0.7452  best epoch 18/26 (early_stopping)  11s
+20:06:31      fold 3: val macro-F1 0.7267  acc 0.7292  best epoch 15/23 (early_stopping)  9s
+20:06:40      fold 4: val macro-F1 0.7600  acc 0.7624  best epoch 13/21 (early_stopping)  9s
+20:06:42    -> CV macro-F1 0.7527 +- 0.0201 | 2,224,805 params | 8.5 MB | 52s
+20:06:42    elapsed 5.8 min, estimated remaining for this step 4.8 min
+20:06:42  [7/11] B_h2_512  (hidden layers 512-256)
+20:06:52      fold 0: val macro-F1 0.7526  acc 0.7580  best epoch 14/22 (early_stopping)  10s
+20:07:06      fold 1: val macro-F1 0.7552  acc 0.7580  best epoch 17/25 (early_stopping)  14s
+20:07:15      fold 2: val macro-F1 0.6998  acc 0.7035  best epoch 9/17 (early_stopping)  10s
+20:07:32      fold 3: val macro-F1 0.7514  acc 0.7532  best epoch 22/30 (early_stopping)  17s
+20:07:44      fold 4: val macro-F1 0.7546  acc 0.7576  best epoch 13/21 (early_stopping)  12s
+20:07:46    -> CV macro-F1 0.7427 +- 0.0215 | 4,421,669 params | 16.9 MB | 62s
+20:07:46    elapsed 6.8 min, estimated remaining for this step 3.9 min
+20:07:46  [8/11] B_h3_64  (hidden layers 64-32-16)
+20:08:13      fold 0: val macro-F1 0.7513  acc 0.7548  best epoch 41/49 (early_stopping)  27s
+20:08:39      fold 1: val macro-F1 0.7886  acc 0.7901  best epoch 40/48 (early_stopping)  26s
+20:08:53      fold 2: val macro-F1 0.7251  acc 0.7276  best epoch 17/25 (early_stopping)  14s
+20:09:15      fold 3: val macro-F1 0.7345  acc 0.7340  best epoch 31/39 (early_stopping)  22s
+20:09:41      fold 4: val macro-F1 0.7840  acc 0.7865  best epoch 39/47 (early_stopping)  26s
+20:09:43    -> CV macro-F1 0.7567 +- 0.0256 | 620,629 params | 2.4 MB | 114s
+20:09:43    elapsed 8.8 min, estimated remaining for this step 3.3 min
+20:09:43  [9/11] B_h3_128  (hidden layers 128-64-32)
+20:10:04      fold 0: val macro-F1 0.7555  acc 0.7596  best epoch 31/39 (early_stopping)  21s
+20:10:25      fold 1: val macro-F1 0.7903  acc 0.7933  best epoch 34/42 (early_stopping)  20s
+20:10:36      fold 2: val macro-F1 0.7261  acc 0.7308  best epoch 20/28 (early_stopping)  12s
+20:10:53      fold 3: val macro-F1 0.7463  acc 0.7468  best epoch 33/41 (early_stopping)  17s
+20:11:09      fold 4: val macro-F1 0.7706  acc 0.7753  best epoch 28/36 (early_stopping)  16s
+20:11:11    -> CV macro-F1 0.7578 +- 0.0217 | 1,152,901 params | 4.4 MB | 86s
+20:11:11    elapsed 10.2 min, estimated remaining for this step 2.3 min
+20:11:11  [10/11] B_h3_256  (hidden layers 256-128-64)
+20:11:28      fold 0: val macro-F1 0.7609  acc 0.7676  best epoch 33/41 (early_stopping)  18s
+20:11:39      fold 1: val macro-F1 0.7550  acc 0.7564  best epoch 11/19 (early_stopping)  10s
+20:11:52      fold 2: val macro-F1 0.7444  acc 0.7484  best epoch 16/24 (early_stopping)  13s
+20:12:08      fold 3: val macro-F1 0.7438  acc 0.7468  best epoch 19/27 (early_stopping)  15s
+20:12:21      fold 4: val macro-F1 0.7419  acc 0.7448  best epoch 16/24 (early_stopping)  13s
+20:12:23    -> CV macro-F1 0.7492 +- 0.0075 | 2,232,805 params | 8.5 MB | 70s
+20:12:23    elapsed 11.4 min, estimated remaining for this step 1.1 min
+20:12:23  [11/11] B_h3_512  (hidden layers 512-256-128)
+20:12:46      fold 0: val macro-F1 0.7616  acc 0.7628  best epoch 31/39 (early_stopping)  23s
+20:13:06      fold 1: val macro-F1 0.7845  acc 0.7853  best epoch 27/35 (early_stopping)  20s
+20:13:21      fold 2: val macro-F1 0.7051  acc 0.7115  best epoch 17/25 (early_stopping)  14s
+20:13:34      fold 3: val macro-F1 0.7275  acc 0.7308  best epoch 15/23 (early_stopping)  13s
+20:13:49      fold 4: val macro-F1 0.7747  acc 0.7785  best epoch 17/25 (early_stopping)  15s
+20:13:51    -> CV macro-F1 0.7507 +- 0.0299 | 4,454,053 params | 17.0 MB | 85s
+20:13:51    elapsed 12.9 min, estimated remaining for this step 0.0 min
+20:13:51  == Stage C - Activation function: 5 experiments, 0 already done, 5 to run ==
+20:13:51  [1/5] C_leaky_relu  (activation leaky_relu)
+20:14:02      fold 0: val macro-F1 0.7574  acc 0.7612  best epoch 14/22 (early_stopping)  11s
+20:14:23      fold 1: val macro-F1 0.7855  acc 0.7885  best epoch 33/41 (early_stopping)  20s
+20:14:32      fold 2: val macro-F1 0.7344  acc 0.7388  best epoch 12/20 (early_stopping)  10s
+20:14:50      fold 3: val macro-F1 0.7776  acc 0.7772  best epoch 29/37 (early_stopping)  18s
+20:14:59      fold 4: val macro-F1 0.7385  acc 0.7448  best epoch 10/18 (early_stopping)  9s
+20:15:01    -> CV macro-F1 0.7587 +- 0.0204 | 2,192,421 params | 8.4 MB | 67s
+20:15:01    elapsed 1.2 min, estimated remaining for this step 4.7 min
+20:15:01  [2/5] C_elu  (activation elu)
+20:15:19      fold 0: val macro-F1 0.7506  acc 0.7548  best epoch 29/37 (early_stopping)  18s
+20:15:37      fold 1: val macro-F1 0.7620  acc 0.7644  best epoch 28/36 (early_stopping)  17s
+20:15:52      fold 2: val macro-F1 0.7454  acc 0.7516  best epoch 24/32 (early_stopping)  15s
+20:16:11      fold 3: val macro-F1 0.7497  acc 0.7500  best epoch 29/37 (early_stopping)  18s
+20:16:25      fold 4: val macro-F1 0.7351  acc 0.7384  best epoch 20/28 (early_stopping)  14s
+20:16:27    -> CV macro-F1 0.7485 +- 0.0087 | 2,192,421 params | 8.4 MB | 83s
+20:16:27    elapsed 2.6 min, estimated remaining for this step 3.9 min
+20:16:27  [3/5] C_gelu  (activation gelu)
+20:16:39      fold 0: val macro-F1 0.7604  acc 0.7660  best epoch 14/22 (early_stopping)  11s
+20:16:51      fold 1: val macro-F1 0.7616  acc 0.7644  best epoch 18/26 (early_stopping)  12s
+20:17:01      fold 2: val macro-F1 0.7299  acc 0.7324  best epoch 13/21 (early_stopping)  10s
+20:17:17      fold 3: val macro-F1 0.7547  acc 0.7516  best epoch 25/33 (early_stopping)  16s
+20:17:27      fold 4: val macro-F1 0.7639  acc 0.7657  best epoch 12/20 (early_stopping)  10s
+20:17:29    -> CV macro-F1 0.7541 +- 0.0125 | 2,192,421 params | 8.4 MB | 60s
+20:17:29    elapsed 3.6 min, estimated remaining for this step 2.4 min
+20:17:29  [4/5] C_tanh  (activation tanh)
+20:17:56      fold 0: val macro-F1 0.7496  acc 0.7548  best epoch 48/56 (early_stopping)  27s
+20:18:19      fold 1: val macro-F1 0.7388  acc 0.7420  best epoch 39/47 (early_stopping)  23s
+20:18:43      fold 2: val macro-F1 0.7059  acc 0.7099  best epoch 40/48 (early_stopping)  24s
+20:19:01      fold 3: val macro-F1 0.7256  acc 0.7292  best epoch 30/38 (early_stopping)  18s
+20:19:13      fold 4: val macro-F1 0.7271  acc 0.7303  best epoch 20/28 (early_stopping)  12s
+20:19:15    -> CV macro-F1 0.7294 +- 0.0146 | 2,192,421 params | 8.4 MB | 104s
+20:19:15    elapsed 5.4 min, estimated remaining for this step 1.3 min
+20:19:15  [5/5] C_sigmoid  (activation sigmoid)
+20:19:25      fold 0: val macro-F1 0.6326  acc 0.6506  best epoch 17/25 (early_stopping)  10s
+20:19:37      fold 1: val macro-F1 0.6237  acc 0.6426  best epoch 20/28 (early_stopping)  12s
+20:19:50      fold 2: val macro-F1 0.6502  acc 0.6603  best epoch 24/32 (early_stopping)  13s
+20:19:58      fold 3: val macro-F1 0.6302  acc 0.6314  best epoch 10/18 (early_stopping)  7s
+20:20:08      fold 4: val macro-F1 0.6518  acc 0.6613  best epoch 17/25 (early_stopping)  10s
+20:20:10    -> CV macro-F1 0.6377 +- 0.0113 | 2,192,421 params | 8.4 MB | 53s
+20:20:10    elapsed 6.3 min, estimated remaining for this step 0.0 min
+20:20:10  == Stage D - Learning rate: 4 experiments, 0 already done, 4 to run ==
+20:20:10  [1/4] D_lr0.01  (learning rate 0.01)
+20:20:20      fold 0: val macro-F1 0.7302  acc 0.7372  best epoch 16/24 (early_stopping)  10s
+20:20:31      fold 1: val macro-F1 0.7397  acc 0.7452  best epoch 20/28 (early_stopping)  12s
+20:20:43      fold 2: val macro-F1 0.7217  acc 0.7244  best epoch 19/27 (early_stopping)  11s
+20:20:51      fold 3: val macro-F1 0.7099  acc 0.7115  best epoch 12/20 (early_stopping)  8s
+20:21:01      fold 4: val macro-F1 0.7292  acc 0.7303  best epoch 15/23 (early_stopping)  10s
+20:21:02    -> CV macro-F1 0.7261 +- 0.0099 | 2,192,421 params | 8.4 MB | 51s
+20:21:02    elapsed 0.9 min, estimated remaining for this step 2.6 min
+20:21:02  [2/4] D_lr0.003  (learning rate 0.003)
+20:21:11      fold 0: val macro-F1 0.7473  acc 0.7548  best epoch 14/22 (early_stopping)  9s
+20:21:21      fold 1: val macro-F1 0.7657  acc 0.7692  best epoch 15/23 (early_stopping)  9s
+20:21:33      fold 2: val macro-F1 0.7341  acc 0.7372  best epoch 22/30 (early_stopping)  13s
+20:21:42      fold 3: val macro-F1 0.7065  acc 0.7179  best epoch 12/20 (early_stopping)  8s
+20:21:54      fold 4: val macro-F1 0.7585  acc 0.7640  best epoch 20/28 (early_stopping)  12s
+20:21:55    -> CV macro-F1 0.7424 +- 0.0209 | 2,192,421 params | 8.4 MB | 51s
+20:21:55    elapsed 1.8 min, estimated remaining for this step 1.8 min
+20:21:55  [3/4] D_lr0.0003  (learning rate 0.0003)
+20:22:03      fold 0: val macro-F1 0.7250  acc 0.7292  best epoch 11/19 (early_stopping)  8s
+20:22:16      fold 1: val macro-F1 0.7821  acc 0.7821  best epoch 23/31 (early_stopping)  13s
+20:22:27      fold 2: val macro-F1 0.7207  acc 0.7244  best epoch 18/26 (early_stopping)  11s
+20:22:37      fold 3: val macro-F1 0.7241  acc 0.7260  best epoch 16/24 (early_stopping)  10s
+20:22:49      fold 4: val macro-F1 0.7470  acc 0.7512  best epoch 20/28 (early_stopping)  12s
+20:22:51    -> CV macro-F1 0.7398 +- 0.0231 | 2,192,421 params | 8.4 MB | 53s
+20:22:51    elapsed 2.7 min, estimated remaining for this step 0.9 min
+20:22:51  [4/4] D_lr0.0001  (learning rate 0.0001)
+20:23:14      fold 0: val macro-F1 0.7562  acc 0.7580  best epoch 48/56 (early_stopping)  23s
+20:23:25      fold 1: val macro-F1 0.7379  acc 0.7420  best epoch 18/26 (early_stopping)  11s
+20:23:32      fold 2: val macro-F1 0.7163  acc 0.7212  best epoch 8/16 (early_stopping)  7s
+20:23:41      fold 3: val macro-F1 0.7079  acc 0.7099  best epoch 15/23 (early_stopping)  10s
+20:23:56      fold 4: val macro-F1 0.7558  acc 0.7592  best epoch 27/35 (early_stopping)  15s
+20:23:59    -> CV macro-F1 0.7348 +- 0.0199 | 2,192,421 params | 8.4 MB | 65s
+20:23:59    elapsed 3.8 min, estimated remaining for this step 0.0 min
+20:23:59  == Stage E - L1 / L2 regularisation: 9 experiments, 0 already done, 9 to run ==
+20:23:59  [1/9] E_l1-0_l2-0.0001  (L1 0, L2 0.0001)
+20:24:07      fold 0: val macro-F1 0.7382  acc 0.7404  best epoch 11/19 (early_stopping)  8s
+20:24:18      fold 1: val macro-F1 0.7803  acc 0.7869  best epoch 20/28 (early_stopping)  12s
+20:24:27      fold 2: val macro-F1 0.7181  acc 0.7228  best epoch 12/20 (early_stopping)  8s
+20:24:42      fold 3: val macro-F1 0.7639  acc 0.7660  best epoch 28/36 (early_stopping)  15s
+20:24:50      fold 4: val macro-F1 0.7516  acc 0.7560  best epoch 10/18 (early_stopping)  8s
+20:24:51    -> CV macro-F1 0.7504 +- 0.0213 | 2,192,421 params | 8.4 MB | 51s
+20:24:51    elapsed 0.9 min, estimated remaining for this step 7.0 min
+20:24:51  [2/9] E_l1-0_l2-0.001  (L1 0, L2 0.001)
+20:24:59      fold 0: val macro-F1 0.7340  acc 0.7372  best epoch 11/19 (early_stopping)  8s
+20:25:09      fold 1: val macro-F1 0.7731  acc 0.7756  best epoch 15/23 (early_stopping)  10s
+20:25:17      fold 2: val macro-F1 0.7429  acc 0.7484  best epoch 12/20 (early_stopping)  8s
+20:25:29      fold 3: val macro-F1 0.7187  acc 0.7196  best epoch 19/27 (early_stopping)  11s
+20:25:37      fold 4: val macro-F1 0.7362  acc 0.7400  best epoch 13/21 (early_stopping)  9s
+20:25:39    -> CV macro-F1 0.7410 +- 0.0179 | 2,192,421 params | 8.4 MB | 46s
+20:25:39    elapsed 1.7 min, estimated remaining for this step 5.9 min
+20:25:39  [3/9] E_l1-1e-06_l2-0  (L1 1e-06, L2 0)
+20:25:47      fold 0: val macro-F1 0.7369  acc 0.7388  best epoch 11/19 (early_stopping)  8s
+20:25:59      fold 1: val macro-F1 0.7923  acc 0.7965  best epoch 20/28 (early_stopping)  12s
+20:26:08      fold 2: val macro-F1 0.7366  acc 0.7404  best epoch 12/20 (early_stopping)  8s
+20:26:16      fold 3: val macro-F1 0.7044  acc 0.7067  best epoch 13/21 (early_stopping)  9s
+20:26:24      fold 4: val macro-F1 0.7480  acc 0.7544  best epoch 10/18 (early_stopping)  8s
+20:26:26    -> CV macro-F1 0.7437 +- 0.0284 | 2,192,421 params | 8.4 MB | 45s
+20:26:26    elapsed 2.5 min, estimated remaining for this step 4.9 min
+20:26:26  [4/9] E_l1-1e-06_l2-0.0001  (L1 1e-06, L2 0.0001)
+20:26:34      fold 0: val macro-F1 0.7438  acc 0.7468  best epoch 11/19 (early_stopping)  8s
+20:26:49      fold 1: val macro-F1 0.7933  acc 0.7949  best epoch 27/35 (early_stopping)  15s
+20:26:58      fold 2: val macro-F1 0.7446  acc 0.7484  best epoch 12/20 (early_stopping)  9s
+20:27:12      fold 3: val macro-F1 0.7520  acc 0.7516  best epoch 27/35 (early_stopping)  15s
+20:27:24      fold 4: val macro-F1 0.7654  acc 0.7689  best epoch 20/28 (early_stopping)  12s
+20:27:26    -> CV macro-F1 0.7598 +- 0.0185 | 2,192,421 params | 8.4 MB | 59s
+20:27:26    elapsed 3.5 min, estimated remaining for this step 4.3 min
+20:27:26  [5/9] E_l1-1e-06_l2-0.001  (L1 1e-06, L2 0.001)
+20:27:34      fold 0: val macro-F1 0.7220  acc 0.7244  best epoch 11/19 (early_stopping)  8s
+20:27:44      fold 1: val macro-F1 0.7551  acc 0.7580  best epoch 15/23 (early_stopping)  10s
+20:27:53      fold 2: val macro-F1 0.7282  acc 0.7340  best epoch 12/20 (early_stopping)  9s
+20:28:08      fold 3: val macro-F1 0.7593  acc 0.7596  best epoch 29/37 (early_stopping)  16s
+20:28:16      fold 4: val macro-F1 0.7583  acc 0.7624  best epoch 10/18 (early_stopping)  8s
+20:28:18    -> CV macro-F1 0.7446 +- 0.0161 | 2,192,421 params | 8.4 MB | 50s
+20:28:18    elapsed 4.3 min, estimated remaining for this step 3.5 min
+20:28:18  [6/9] E_l1-1e-05_l2-0  (L1 1e-05, L2 0)
+20:28:26      fold 0: val macro-F1 0.7459  acc 0.7484  best epoch 11/19 (early_stopping)  8s
+20:28:36      fold 1: val macro-F1 0.7659  acc 0.7660  best epoch 15/23 (early_stopping)  10s
+20:28:44      fold 2: val macro-F1 0.7369  acc 0.7420  best epoch 12/20 (early_stopping)  9s
+20:29:00      fold 3: val macro-F1 0.7594  acc 0.7596  best epoch 29/37 (early_stopping)  16s
+20:29:08      fold 4: val macro-F1 0.7288  acc 0.7352  best epoch 10/18 (early_stopping)  8s
+20:29:10    -> CV macro-F1 0.7474 +- 0.0137 | 2,192,421 params | 8.4 MB | 50s
+20:29:10    elapsed 5.2 min, estimated remaining for this step 2.6 min
+20:29:10  [7/9] E_l1-1e-05_l2-0.0001  (L1 1e-05, L2 0.0001)
+20:29:18      fold 0: val macro-F1 0.7281  acc 0.7308  best epoch 11/19 (early_stopping)  8s
+20:29:30      fold 1: val macro-F1 0.7917  acc 0.7965  best epoch 20/28 (early_stopping)  12s
+20:29:46      fold 2: val macro-F1 0.7526  acc 0.7564  best epoch 29/37 (early_stopping)  16s
+20:30:02      fold 3: val macro-F1 0.7538  acc 0.7532  best epoch 29/37 (early_stopping)  16s
+20:30:14      fold 4: val macro-F1 0.7583  acc 0.7592  best epoch 20/28 (early_stopping)  12s
+20:30:15    -> CV macro-F1 0.7569 +- 0.0204 | 2,192,421 params | 8.4 MB | 64s
+20:30:15    elapsed 6.3 min, estimated remaining for this step 1.8 min
+20:30:15  [8/9] E_l1-1e-05_l2-0.001  (L1 1e-05, L2 0.001)
+20:30:31      fold 0: val macro-F1 0.7512  acc 0.7516  best epoch 30/38 (early_stopping)  16s
+20:30:41      fold 1: val macro-F1 0.7608  acc 0.7644  best epoch 15/23 (early_stopping)  10s
+20:30:50      fold 2: val macro-F1 0.7323  acc 0.7388  best epoch 12/20 (early_stopping)  9s
+20:31:02      fold 3: val macro-F1 0.7190  acc 0.7196  best epoch 19/27 (early_stopping)  12s
+20:31:17      fold 4: val macro-F1 0.7708  acc 0.7737  best epoch 28/36 (early_stopping)  16s
+20:31:19    -> CV macro-F1 0.7468 +- 0.0188 | 2,192,421 params | 8.4 MB | 62s
+20:31:19    elapsed 7.3 min, estimated remaining for this step 0.9 min
+20:31:19  [9/9] E_l1-0.0001_l2-0  (L1 0.0001, L2 0)
+20:31:34      fold 0: val macro-F1 0.7236  acc 0.7260  best epoch 27/35 (early_stopping)  15s
+20:31:47      fold 1: val macro-F1 0.7680  acc 0.7708  best epoch 24/32 (early_stopping)  13s
+20:31:56      fold 2: val macro-F1 0.7191  acc 0.7244  best epoch 12/20 (early_stopping)  8s
+20:32:06      fold 3: val macro-F1 0.7364  acc 0.7388  best epoch 17/25 (early_stopping)  10s
+20:32:15      fold 4: val macro-F1 0.6994  acc 0.7063  best epoch 13/21 (early_stopping)  9s
+20:32:17    -> CV macro-F1 0.7293 +- 0.0227 | 2,192,421 params | 8.4 MB | 56s
+20:32:17    elapsed 8.3 min, estimated remaining for this step 0.0 min
+20:32:17  == Stage F - Dropout and batch normalisation: 11 experiments, 0 already done, 11 to run ==
+20:32:17  [1/11] F_do0_bn  (dropout 0, with BN)
+20:32:25      fold 0: val macro-F1 0.7272  acc 0.7324  best epoch 11/19 (early_stopping)  8s
+20:32:34      fold 1: val macro-F1 0.7665  acc 0.7676  best epoch 15/23 (early_stopping)  10s
+20:32:43      fold 2: val macro-F1 0.7571  acc 0.7612  best epoch 12/20 (early_stopping)  8s
+20:32:51      fold 3: val macro-F1 0.7076  acc 0.7131  best epoch 11/19 (early_stopping)  8s
+20:33:00      fold 4: val macro-F1 0.7398  acc 0.7448  best epoch 13/21 (early_stopping)  9s
+20:33:01    -> CV macro-F1 0.7397 +- 0.0210 | 2,192,421 params | 8.4 MB | 43s
+20:33:01    elapsed 0.7 min, estimated remaining for this step 7.4 min
+20:33:01  [2/11] F_do0.1_bn  (dropout 0.1, with BN)
+20:33:09      fold 0: val macro-F1 0.7417  acc 0.7436  best epoch 11/19 (early_stopping)  8s
+20:33:19      fold 1: val macro-F1 0.7777  acc 0.7804  best epoch 15/23 (early_stopping)  9s
+20:33:27      fold 2: val macro-F1 0.7396  acc 0.7420  best epoch 12/20 (early_stopping)  8s
+20:33:40      fold 3: val macro-F1 0.7502  acc 0.7548  best epoch 22/30 (early_stopping)  13s
+20:33:52      fold 4: val macro-F1 0.7755  acc 0.7785  best epoch 20/28 (early_stopping)  12s
+20:33:53    -> CV macro-F1 0.7569 +- 0.0164 | 2,192,421 params | 8.4 MB | 50s
+20:33:53    elapsed 1.6 min, estimated remaining for this step 7.2 min
+20:33:53  [3/11] F_do0.2_bn  (dropout 0.2, with BN)
+20:34:01      fold 0: val macro-F1 0.7524  acc 0.7532  best epoch 11/19 (early_stopping)  8s
+20:34:09      fold 1: val macro-F1 0.7511  acc 0.7564  best epoch 11/19 (early_stopping)  8s
+20:34:17      fold 2: val macro-F1 0.7468  acc 0.7516  best epoch 12/20 (early_stopping)  8s
+20:34:25      fold 3: val macro-F1 0.7070  acc 0.7083  best epoch 10/18 (early_stopping)  7s
+20:34:35      fold 4: val macro-F1 0.7587  acc 0.7673  best epoch 17/25 (early_stopping)  11s
+20:34:37    -> CV macro-F1 0.7432 +- 0.0185 | 2,192,421 params | 8.4 MB | 42s
+20:34:37    elapsed 2.3 min, estimated remaining for this step 6.2 min
+20:34:37  [4/11] F_do0.4_bn  (dropout 0.4, with BN)
+20:34:46      fold 0: val macro-F1 0.7597  acc 0.7628  best epoch 14/22 (early_stopping)  9s
+20:34:54      fold 1: val macro-F1 0.7730  acc 0.7756  best epoch 11/19 (early_stopping)  8s
+20:35:03      fold 2: val macro-F1 0.7187  acc 0.7228  best epoch 12/20 (early_stopping)  8s
+20:35:11      fold 3: val macro-F1 0.7187  acc 0.7276  best epoch 11/19 (early_stopping)  8s
+20:35:18      fold 4: val macro-F1 0.7363  acc 0.7416  best epoch 10/18 (early_stopping)  8s
+20:35:20    -> CV macro-F1 0.7413 +- 0.0219 | 2,192,421 params | 8.4 MB | 41s
+20:35:20    elapsed 3.1 min, estimated remaining for this step 5.3 min
+20:35:20  [5/11] F_do0.5_bn  (dropout 0.5, with BN)
+20:35:35      fold 0: val macro-F1 0.7631  acc 0.7644  best epoch 27/35 (early_stopping)  15s
+20:35:49      fold 1: val macro-F1 0.7853  acc 0.7869  best epoch 27/35 (early_stopping)  15s
+20:35:58      fold 2: val macro-F1 0.7136  acc 0.7179  best epoch 12/20 (early_stopping)  8s
+20:36:07      fold 3: val macro-F1 0.7330  acc 0.7340  best epoch 16/24 (early_stopping)  10s
+20:36:22      fold 4: val macro-F1 0.7942  acc 0.7978  best epoch 28/36 (early_stopping)  15s
+20:36:24    -> CV macro-F1 0.7578 +- 0.0306 | 2,192,421 params | 8.4 MB | 62s
+20:36:24    elapsed 4.1 min, estimated remaining for this step 4.9 min
+20:36:24  [6/11] F_do0_nobn  (dropout 0, without BN)
+20:36:34      fold 0: val macro-F1 0.7133  acc 0.7163  best epoch 19/27 (early_stopping)  10s
+20:36:44      fold 1: val macro-F1 0.7407  acc 0.7452  best epoch 17/25 (early_stopping)  9s
+20:36:52      fold 2: val macro-F1 0.7121  acc 0.7147  best epoch 15/23 (early_stopping)  9s
+20:37:00      fold 3: val macro-F1 0.6919  acc 0.6939  best epoch 12/20 (early_stopping)  7s
+20:37:09      fold 4: val macro-F1 0.7236  acc 0.7335  best epoch 17/25 (early_stopping)  9s
+20:37:11    -> CV macro-F1 0.7163 +- 0.0160 | 2,191,941 params | 8.4 MB | 45s
+20:37:11    elapsed 4.9 min, estimated remaining for this step 4.1 min
+20:37:11  [7/11] F_do0.1_nobn  (dropout 0.1, without BN)
+20:37:21      fold 0: val macro-F1 0.7199  acc 0.7228  best epoch 18/26 (early_stopping)  10s
+20:37:31      fold 1: val macro-F1 0.7662  acc 0.7692  best epoch 21/29 (early_stopping)  11s
+20:37:40      fold 2: val macro-F1 0.7191  acc 0.7244  best epoch 15/23 (early_stopping)  8s
+20:37:47      fold 3: val macro-F1 0.6832  acc 0.6875  best epoch 12/20 (early_stopping)  7s
+20:37:55      fold 4: val macro-F1 0.7633  acc 0.7673  best epoch 13/21 (early_stopping)  8s
+20:37:57    -> CV macro-F1 0.7303 +- 0.0311 | 2,191,941 params | 8.4 MB | 44s
+20:37:57    elapsed 5.7 min, estimated remaining for this step 3.2 min
+20:37:57  [8/11] F_do0.2_nobn  (dropout 0.2, without BN)
+20:38:08      fold 0: val macro-F1 0.7256  acc 0.7276  best epoch 23/31 (early_stopping)  11s
+20:38:17      fold 1: val macro-F1 0.7699  acc 0.7740  best epoch 17/25 (early_stopping)  9s
+20:38:26      fold 2: val macro-F1 0.7391  acc 0.7420  best epoch 15/23 (early_stopping)  9s
+20:38:34      fold 3: val macro-F1 0.6856  acc 0.6875  best epoch 12/20 (early_stopping)  8s
+20:38:44      fold 4: val macro-F1 0.7664  acc 0.7721  best epoch 19/27 (early_stopping)  10s
+20:38:46    -> CV macro-F1 0.7373 +- 0.0307 | 2,191,941 params | 8.4 MB | 47s
+20:38:46    elapsed 6.5 min, estimated remaining for this step 2.4 min
+20:38:46  [9/11] F_do0.3_nobn  (dropout 0.3, without BN)
+20:38:57      fold 0: val macro-F1 0.7307  acc 0.7340  best epoch 22/30 (early_stopping)  11s
+20:39:08      fold 1: val macro-F1 0.7762  acc 0.7788  best epoch 21/29 (early_stopping)  11s
+20:39:18      fold 2: val macro-F1 0.7407  acc 0.7452  best epoch 21/29 (early_stopping)  11s
+20:39:25      fold 3: val macro-F1 0.6932  acc 0.6971  best epoch 10/18 (early_stopping)  7s
+20:39:35      fold 4: val macro-F1 0.7554  acc 0.7608  best epoch 19/27 (early_stopping)  10s
+20:39:38    -> CV macro-F1 0.7392 +- 0.0276 | 2,191,941 params | 8.4 MB | 50s
+20:39:38    elapsed 7.4 min, estimated remaining for this step 1.6 min
+20:39:38  [10/11] F_do0.4_nobn  (dropout 0.4, without BN)
+20:39:47      fold 0: val macro-F1 0.7411  acc 0.7404  best epoch 17/25 (early_stopping)  10s
+20:39:59      fold 1: val macro-F1 0.7721  acc 0.7756  best epoch 24/32 (early_stopping)  12s
+20:40:10      fold 2: val macro-F1 0.7401  acc 0.7452  best epoch 21/29 (early_stopping)  11s
+20:40:18      fold 3: val macro-F1 0.7074  acc 0.7099  best epoch 16/24 (early_stopping)  9s
+20:40:29      fold 4: val macro-F1 0.7580  acc 0.7673  best epoch 19/27 (early_stopping)  10s
+20:40:30    -> CV macro-F1 0.7437 +- 0.0217 | 2,191,941 params | 8.4 MB | 51s
+20:40:30    elapsed 8.2 min, estimated remaining for this step 0.8 min
+20:40:30  [11/11] F_do0.5_nobn  (dropout 0.5, without BN)
+20:40:42      fold 0: val macro-F1 0.7344  acc 0.7356  best epoch 24/32 (early_stopping)  12s
+20:40:54      fold 1: val macro-F1 0.7761  acc 0.7772  best epoch 23/31 (early_stopping)  12s
+20:41:02      fold 2: val macro-F1 0.7288  acc 0.7308  best epoch 15/23 (early_stopping)  9s
+20:41:11      fold 3: val macro-F1 0.7097  acc 0.7115  best epoch 15/23 (early_stopping)  9s
+20:41:22      fold 4: val macro-F1 0.7652  acc 0.7705  best epoch 21/29 (early_stopping)  11s
+20:41:24    -> CV macro-F1 0.7429 +- 0.0244 | 2,191,941 params | 8.4 MB | 52s
+20:41:24    elapsed 9.1 min, estimated remaining for this step 0.0 min
+20:41:24  == Stage G - Data augmentation: 2 experiments, 0 already done, 2 to run ==
+20:41:24  [1/2] G_aug-none  (augmentation: none)
+20:41:29      fold 0: val macro-F1 0.6723  acc 0.6811  best epoch 6/14 (early_stopping)  5s
+20:41:33      fold 1: val macro-F1 0.6783  acc 0.6923  best epoch 3/11 (early_stopping)  4s
+20:41:38      fold 2: val macro-F1 0.6782  acc 0.6859  best epoch 7/15 (early_stopping)  5s
+20:41:43      fold 3: val macro-F1 0.6494  acc 0.6619  best epoch 3/11 (early_stopping)  4s
+20:41:47      fold 4: val macro-F1 0.6983  acc 0.7014  best epoch 3/11 (early_stopping)  4s
+20:41:48    -> CV macro-F1 0.6753 +- 0.0157 | 2,192,421 params | 8.4 MB | 23s
+20:41:48    elapsed 0.4 min, estimated remaining for this step 0.4 min
+20:41:48  [2/2] G_aug-flip  (augmentation: flip)
+20:41:53      fold 0: val macro-F1 0.6754  acc 0.6907  best epoch 5/13 (early_stopping)  5s
+20:41:59      fold 1: val macro-F1 0.7329  acc 0.7340  best epoch 7/15 (early_stopping)  6s
+20:42:05      fold 2: val macro-F1 0.6973  acc 0.7019  best epoch 10/18 (early_stopping)  7s
+20:42:11      fold 3: val macro-F1 0.7041  acc 0.7083  best epoch 6/14 (early_stopping)  5s
+20:42:15      fold 4: val macro-F1 0.7337  acc 0.7352  best epoch 4/12 (early_stopping)  4s
+20:42:17    -> CV macro-F1 0.7087 +- 0.0222 | 2,192,421 params | 8.4 MB | 27s
+20:42:17    elapsed 0.9 min, estimated remaining for this step 0.0 min
+20:42:17  == Stage H - Recurrence (GRU / LSTM): 3 experiments, 0 already done, 3 to run ==
+20:42:17  [1/3] H_cnn_gru  (3 conv + GRU over feature-map rows)
+20:42:30      fold 0: val macro-F1 0.7420  acc 0.7468  best epoch 23/31 (early_stopping)  13s
+20:42:42      fold 1: val macro-F1 0.7755  acc 0.7837  best epoch 20/28 (early_stopping)  12s
+20:42:55      fold 2: val macro-F1 0.7367  acc 0.7420  best epoch 22/30 (early_stopping)  13s
+20:43:08      fold 3: val macro-F1 0.7398  acc 0.7404  best epoch 22/30 (early_stopping)  13s
+20:43:21      fold 4: val macro-F1 0.7519  acc 0.7544  best epoch 23/31 (early_stopping)  13s
+20:43:23    -> CV macro-F1 0.7492 +- 0.0141 | 571,173 params | 2.2 MB | 64s
+20:43:23    elapsed 1.1 min, estimated remaining for this step 2.2 min
+20:43:23  [2/3] H_cnn_lstm  (3 conv + LSTM over feature-map rows)
+20:43:42      fold 0: val macro-F1 0.7423  acc 0.7436  best epoch 36/44 (early_stopping)  19s
+20:43:48      fold 1: val macro-F1 0.6944  acc 0.7003  best epoch 6/14 (early_stopping)  6s
+20:43:58      fold 2: val macro-F1 0.7043  acc 0.7051  best epoch 17/25 (early_stopping)  11s
+20:44:10      fold 3: val macro-F1 0.7151  acc 0.7163  best epoch 20/28 (early_stopping)  12s
+20:44:28      fold 4: val macro-F1 0.7782  acc 0.7785  best epoch 33/41 (early_stopping)  18s
+20:44:30    -> CV macro-F1 0.7269 +- 0.0302 | 718,885 params | 2.8 MB | 65s
+20:44:30    elapsed 2.2 min, estimated remaining for this step 1.1 min
+20:44:30  [3/3] H_pixel_gru  (GRU over the pixel rows (no conv))
+20:44:37      fold 0: val macro-F1 0.6489  acc 0.6554  best epoch 36/44 (early_stopping)  7s
+20:44:45      fold 1: val macro-F1 0.6384  acc 0.6506  best epoch 41/49 (early_stopping)  8s
+20:44:51      fold 2: val macro-F1 0.6326  acc 0.6394  best epoch 29/37 (early_stopping)  6s
+20:44:55      fold 3: val macro-F1 0.6296  acc 0.6330  best epoch 21/29 (early_stopping)  4s
+20:45:01      fold 4: val macro-F1 0.6627  acc 0.6677  best epoch 35/43 (early_stopping)  6s
+20:45:03    -> CV macro-F1 0.6425 +- 0.0121 | 158,213 params | 0.6 MB | 31s
+20:45:03    elapsed 2.8 min, estimated remaining for this step 0.0 min
+20:45:03  == step grid finished in 53.1 min ==
+20:45:03  Stage I config I_combined_64: winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 64 px
+20:45:03  Stage I config I_combined_128: winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px
+20:45:03  Stage I config I_combined_128_long: winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px, 100 ep, patience 15
+20:45:03  == Stage I - Combination of the stage winners: 3 experiments, 0 already done, 3 to run ==
+20:45:03  [1/3] I_combined_64  (winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 64 px)
+20:45:18      fold 0: val macro-F1 0.7911  acc 0.7949  best epoch 23/31 (early_stopping)  15s
+20:45:36      fold 1: val macro-F1 0.7789  acc 0.7804  best epoch 27/35 (early_stopping)  17s
+20:45:54      fold 2: val macro-F1 0.7502  acc 0.7516  best epoch 28/36 (early_stopping)  18s
+20:46:09      fold 3: val macro-F1 0.7414  acc 0.7436  best epoch 23/31 (early_stopping)  15s
+20:46:30      fold 4: val macro-F1 0.8119  acc 0.8138  best epoch 33/41 (early_stopping)  21s
+20:46:32    -> CV macro-F1 0.7747 +- 0.0260 | 1,243,781 params | 4.8 MB | 87s
+20:46:32    elapsed 1.5 min, estimated remaining for this step 3.0 min
+20:46:32  [2/3] I_combined_128  (winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px)
+20:47:11      fold 0: val macro-F1 0.7438  acc 0.7500  best epoch 13/21 (early_stopping)  39s
+20:48:55      fold 1: val macro-F1 0.8466  acc 0.8510  best epoch 48/56 (early_stopping)  103s
+20:49:54      fold 2: val macro-F1 0.7686  acc 0.7740  best epoch 24/32 (early_stopping)  59s
+20:50:53      fold 3: val macro-F1 0.7880  acc 0.7901  best epoch 24/32 (early_stopping)  59s
+20:51:52      fold 4: val macro-F1 0.8013  acc 0.8042  best epoch 23/31 (early_stopping)  58s
+20:51:54    -> CV macro-F1 0.7897 +- 0.0344 | 1,243,781 params | 4.8 MB | 319s
+20:51:54    elapsed 6.9 min, estimated remaining for this step 3.4 min
+20:51:54  [3/3] I_combined_128_long  (winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px, 100 ep, patience 15)
+20:54:02      fold 0: val macro-F1 0.8290  acc 0.8349  best epoch 54/69 (early_stopping)  128s
+20:55:56      fold 1: val macro-F1 0.8652  acc 0.8686  best epoch 47/62 (early_stopping)  114s
+20:58:26      fold 2: val macro-F1 0.8185  acc 0.8205  best epoch 66/81 (early_stopping)  149s
+21:01:19      fold 3: val macro-F1 0.8417  acc 0.8446  best epoch 79/94 (early_stopping)  173s
+21:03:22      fold 4: val macro-F1 0.8425  acc 0.8459  best epoch 50/65 (early_stopping)  122s
+21:03:24    -> CV macro-F1 0.8394 +- 0.0156 | 1,243,781 params | 4.8 MB | 687s
+21:03:24    elapsed 18.4 min, estimated remaining for this step 0.0 min
+21:03:24  == step combined finished in 18.4 min ==
+21:03:24  == Final model: I_combined_128_long (CV macro-F1 0.8394), retrain on all 3119 CV images for 59 epochs ==
+21:03:35        epoch   5  train 0.774  val nan  val F1 nan  (2.2s)
+21:03:46        epoch  10  train 0.819  val nan  val F1 nan  (2.2s)
+21:03:57        epoch  15  train 0.714  val nan  val F1 nan  (2.2s)
+21:04:08        epoch  20  train 0.543  val nan  val F1 nan  (2.2s)
+21:04:19        epoch  25  train 0.383  val nan  val F1 nan  (2.2s)
+21:04:30        epoch  30  train 0.386  val nan  val F1 nan  (2.2s)
+21:04:41        epoch  35  train 0.451  val nan  val F1 nan  (2.2s)
+21:04:52        epoch  40  train 0.262  val nan  val F1 nan  (2.2s)
+21:05:03        epoch  45  train 0.275  val nan  val F1 nan  (2.2s)
+21:05:14        epoch  50  train 0.290  val nan  val F1 nan  (2.2s)
+21:05:25        epoch  55  train 0.373  val nan  val F1 nan  (2.2s)
+21:05:34    TEST retrained on all CV data     macro-F1 0.8483  acc 0.8512
+21:05:35    TEST ensemble of 5 fold models    macro-F1 0.8740  acc 0.8748
+21:05:35  == step final finished in 2.2 min ==
+21:05:37  == CPU vs GPU benchmark: 4 configs x ['cuda', 'cpu'], 10 epochs ==
+21:05:40    bench_mlp        cuda  0.12 s/epoch (train)  total 1s  val F1 0.489
+21:05:44    bench_mlp        cpu   0.27 s/epoch (train)  total 3s  val F1 0.478
+21:05:49    bench_cnn3       cuda  0.30 s/epoch (train)  total 4s  val F1 0.713
+21:06:13    bench_cnn3       cpu   2.02 s/epoch (train)  total 22s  val F1 0.724
+21:06:19    bench_cnn6       cuda  0.36 s/epoch (train)  total 4s  val F1 0.681
+21:06:50    bench_cnn6       cpu   2.71 s/epoch (train)  total 30s  val F1 0.682
+21:06:55    bench_cnn3_gru   cuda  0.31 s/epoch (train)  total 4s  val F1 0.631
+21:07:20    bench_cnn3_gru   cpu   2.07 s/epoch (train)  total 23s  val F1 0.652
+21:07:20  == step benchmark finished in 1.7 min ==
+21:07:20  Resizing 3670 images to 224x224 ...
+21:07:57  Saved flowers_224.pt (527 MB)
+21:07:57  == Bonus - transfer learning: 1 experiments, 0 already done, 1 to run ==
+21:07:57  [1/1] X_convnext_tiny_224  (ImageNet-pretrained ConvNeXt-Tiny, fine-tuned, 224 px)
+21:09:49      fold 0: val macro-F1 0.9566  acc 0.9567  best epoch 4/8 (early_stopping)  110s
+21:11:02      fold 1: val macro-F1 0.9591  acc 0.9599  best epoch 2/6 (early_stopping)  72s
+21:12:38      fold 2: val macro-F1 0.9608  acc 0.9615  best epoch 4/8 (early_stopping)  96s
+21:14:03      fold 3: val macro-F1 0.9593  acc 0.9599  best epoch 3/7 (early_stopping)  84s
+21:16:22      fold 4: val macro-F1 0.9678  acc 0.9679  best epoch 7/11 (early_stopping)  138s
+21:16:25    -> CV macro-F1 0.9607 +- 0.0038 | 27,823,973 params | 106.2 MB | 499s
+21:16:25    elapsed 8.5 min, estimated remaining for this step 0.0 min
+21:16:34    TEST ensemble of 5 fold models    macro-F1 0.9722  acc 0.9728
+21:16:34  == step bonus finished in 9.2 min ==
+21:16:34  ALL DONE in 84.6 min. Now commit and push lab4/results (see README.md).

@@ -1,0 +1,83 @@
+[
+ {
+  "exp_id": "I_combined_64",
+  "stage": "I",
+  "description": "winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 64 px",
+  "arch": "custom",
+  "n_conv": 5,
+  "pool": true,
+  "batchnorm": true,
+  "activation": "leaky_relu",
+  "hidden": [
+   64,
+   32
+  ],
+  "dropout": 0.5,
+  "rnn": "none",
+  "lr": 0.001,
+  "l1": 1e-06,
+  "l2": 0.0001,
+  "optimizer": "adam",
+  "aug": "full",
+  "img_size": 64,
+  "batch_size": 64,
+  "max_epochs": 60,
+  "patience": 8,
+  "amp": false,
+  "save_all_folds": true
+ },
+ {
+  "exp_id": "I_combined_128",
+  "stage": "I",
+  "description": "winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px",
+  "arch": "custom",
+  "n_conv": 5,
+  "pool": true,
+  "batchnorm": true,
+  "activation": "leaky_relu",
+  "hidden": [
+   64,
+   32
+  ],
+  "dropout": 0.5,
+  "rnn": "none",
+  "lr": 0.001,
+  "l1": 1e-06,
+  "l2": 0.0001,
+  "optimizer": "adam",
+  "aug": "full",
+  "img_size": 128,
+  "batch_size": 64,
+  "max_epochs": 60,
+  "patience": 8,
+  "amp": false,
+  "save_all_folds": true
+ },
+ {
+  "exp_id": "I_combined_128_long",
+  "stage": "I",
+  "description": "winners A:A_conv5_pool, B:B_h2_64, C:C_leaky_relu, D:BASE, E:E_l1-1e-06_l2-0.0001, F:F_do0.5_bn, G:BASE, H:BASE | 128 px, 100 ep, patience 15",
+  "arch": "custom",
+  "n_conv": 5,
+  "pool": true,
+  "batchnorm": true,
+  "activation": "leaky_relu",
+  "hidden": [
+   64,
+   32
+  ],
+  "dropout": 0.5,
+  "rnn": "none",
+  "lr": 0.001,
+  "l1": 1e-06,
+  "l2": 0.0001,
+  "optimizer": "adam",
+  "aug": "full",
+  "img_size": 128,
+  "batch_size": 64,
+  "max_epochs": 100,
+  "patience": 15,
+  "amp": false,
+  "save_all_folds": true
+ }
+]
