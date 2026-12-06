@@ -11,6 +11,9 @@ result counts whatever the instructor decides about pretrained models:
 Everything uses the **same fixed splits** as lab4 (`lab4/processed_data/splits.json`: 5-fold CV + 551-image hold-out
 test set, seed 42) and reuses `lab4/common.py` (data cache, GPU augmentation, plots) without changing it.
 
+**How every model works, what each choice means and how the models are combined:
+[BOOST_EXPLAINED.md](BOOST_EXPLAINED.md).**
+
 ## Result
 
 | Submission | Members (chosen by CV) | CV (OOF) macro-F1 | **Test macro-F1** | Test accuracy | Test errors |
@@ -134,6 +137,7 @@ cd lab4
 .\.venv\Scripts\python boost\run_boost.py                          # everything (resumable)
 .\.venv\Scripts\python boost\run_boost.py --steps scratch           # one track
 .\.venv\Scripts\python boost\run_boost.py --steps test ensemble     # after the training steps
+.\.venv\Scripts\python boost\run_boost.py --steps report            # tables, model summaries, analysis (seconds)
 .\.venv\Scripts\python boost\run_boost.py --smoke                   # 2-minute check of the code
 ```
 
@@ -144,12 +148,20 @@ test and ensemble steps. Fold weights of this folder go to `boost/models/` (git-
 
 | Path | Content |
 |---|---|
-| `runs/<exp_id>/` | `summary.json`, `history.json`, `curves.png` (loss + macro-F1 per epoch), `confusion_matrix.png`, `oof_prob.npy` (OOF probabilities with TTA), `model_summary.txt` (scratch: layer shapes) |
-| `test/<exp_id>/` | test-set result of the 5 fold models, with and without TTA (also for the two lab4 references) |
-| `ensembles.csv` | every combination per track: OOF and test macro-F1 |
-| `final/<track>/`, `submission.json` | the chosen submission per track: members, metrics, per-class report, confusion matrix |
-| `configs.json`, `hardware.json` | all experiment settings, the machine |
-| `logs/` | full log of both runs (scratch; pretrained + test + ensembles) |
+The same files as `lab4/results/` for every experiment, plus the boost-specific test and ensemble outputs:
+
+| Path | Content | lab4 equivalent |
+|---|---|---|
+| `experiments.csv` | one row per experiment: config, CV / OOF scores, time, params, size on disk, test scores | `results/experiments.csv` |
+| `runs/<exp_id>/` | `summary.json`, `history.json`, `curves.png` (loss + macro-F1 per epoch), `confusion_matrix.png` (OOF), `oof_pred.npy`, `oof_prob.npy` (OOF with TTA) | `results/runs/<exp_id>/` |
+| `runs/<exp_id>/model_summary.txt` | config + torchinfo (input / output shape and parameters per layer); scratch models also the forward-hook trace of every layer | `results/final/own_model/model_summary.txt` |
+| `test/<exp_id>/` | test result of the 5 fold models with and without TTA, per-class report, confusion matrix (also for the two lab4 references) | `results/final/*/` |
+| `ensembles.csv` | every combination per track: OOF and test macro-F1 | – |
+| `final/<track>/`, `submission.json` | the chosen submission per track: members, metrics, per-class report, confusion matrix | `results/final/own_model/` |
+| `analysis/f1_vs_time.png` | CV macro-F1 vs training time, lab4 and boost together | `results/analysis/f1_vs_time.png` |
+| `analysis/hardest_images_check.csv` | how many of lab4's hardest images (missed by all / ≥ 75 % of the 58 lab4 models) each model gets right | `results/analysis/hardest_images.json` |
+| `configs.json`, `hardware.json` | all experiment settings, the machine | `stage_I_choice.json`, `hardware.json` |
+| `logs/` | full log of every run | `results/logs/` |
 
 Note: the OOF probabilities of the boost models include TTA, those of the two lab4 references do not (lab4 did not
 save mirrored predictions). For the ensemble choice this makes no difference in practice, since TTA changes the

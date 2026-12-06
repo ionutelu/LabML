@@ -1,3 +1,5 @@
+Config: {"exp_id": "S_flowernet_recipe_128", "track": "scratch", "description": "lab4 best architecture (I_combined_128_long) with the new recipe: AdamW + cosine + label smoothing + MixUp/CutMix, 128 px", "arch": "flowernet", "img_size": 128, "epochs": 100, "patience": 25, "lr": 0.002, "weight_decay": 0.05, "batch_size": 64, "warmup_epochs": 3, "label_smoothing": 0.1, "mix_prob": 0.5, "aug": "full", "amp": true, "widths": [64, 128, 256, 384], "depths": [1, 2, 2, 2], "dropout": 0.3}
+
 ===================================================================================================================
 Layer (type:depth-idx)                   Input Shape               Output Shape              Param #
 ===================================================================================================================
@@ -44,5 +46,36 @@ Forward/backward pass size (MB): 15.99
 Params size (MB): 4.98
 Estimated Total Size (MB): 21.16
 ===================================================================================================================
+
+Forward-hook trace (layer, type, output shape, parameters):
+  features.0                   Conv2d             (1, 32, 128, 128)               864
+  features.1                   BatchNorm2d        (1, 32, 128, 128)                64
+  features.2                   LeakyReLU          (1, 32, 128, 128)                 0
+  features.3                   MaxPool2d          (1, 32, 64, 64)                   0
+  features.4                   Conv2d             (1, 64, 64, 64)              18,432
+  features.5                   BatchNorm2d        (1, 64, 64, 64)                 128
+  features.6                   LeakyReLU          (1, 64, 64, 64)                   0
+  features.7                   MaxPool2d          (1, 64, 32, 32)                   0
+  features.8                   Conv2d             (1, 128, 32, 32)             73,728
+  features.9                   BatchNorm2d        (1, 128, 32, 32)                256
+  features.10                  LeakyReLU          (1, 128, 32, 32)                  0
+  features.11                  MaxPool2d          (1, 128, 16, 16)                  0
+  features.12                  Conv2d             (1, 256, 16, 16)            294,912
+  features.13                  BatchNorm2d        (1, 256, 16, 16)                512
+  features.14                  LeakyReLU          (1, 256, 16, 16)                  0
+  features.15                  MaxPool2d          (1, 256, 8, 8)                    0
+  features.16                  Conv2d             (1, 256, 8, 8)              589,824
+  features.17                  BatchNorm2d        (1, 256, 8, 8)                  512
+  features.18                  LeakyReLU          (1, 256, 8, 8)                    0
+  features.19                  MaxPool2d          (1, 256, 4, 4)                    0
+  classifier.0                 Linear             (1, 64)                     262,144
+  classifier.1                 BatchNorm1d        (1, 64)                         128
+  classifier.2                 LeakyReLU          (1, 64)                           0
+  classifier.3                 Dropout            (1, 64)                           0
+  classifier.4                 Linear             (1, 32)                       2,048
+  classifier.5                 BatchNorm1d        (1, 32)                          64
+  classifier.6                 LeakyReLU          (1, 32)                           0
+  classifier.7                 Dropout            (1, 32)                           0
+  classifier.8                 Linear             (1, 5)                          165
 
 Total parameters: 1,243,781

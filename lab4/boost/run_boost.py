@@ -21,7 +21,9 @@ Their fold weights must be in lab4/models/ (they are, on the machine that ran la
     python lab4/boost/run_boost.py --smoke         # quick check (2 folds, 2 epochs, 64 px, separate folders)
 
 Steps: scratch, pretrained (5-fold CV each) -> test (fold ensembles + TTA on the hold-out test set)
-       -> ensemble (all member combinations per track, picked by OOF macro-F1).
+       -> ensemble (all member combinations per track, picked by OOF macro-F1)
+       -> report (experiments.csv, model summaries, test reports, analysis chart: the same outputs as lab4;
+          also fills them in for runs that finished before these outputs existed, without retraining).
 """
 
 from __future__ import annotations
@@ -55,7 +57,7 @@ import common as C  # noqa: E402
 # GradScaler skips the optimizer step of the very first fp16 batch (overflow check), which triggers this harmless warning
 warnings.filterwarnings("ignore", message="Detected call of `lr_scheduler.step\\(\\)` before")
 
-STEPS = ["scratch", "pretrained", "test", "ensemble"]
+STEPS = ["scratch", "pretrained", "test", "ensemble", "report"]
 REFERENCES = {"scratch": "I_combined_128_long", "pretrained": "X_convnext_tiny_224"}   # lab4 results
 
 
@@ -322,17 +324,47 @@ class Ctx:
         return replace(cfg, epochs=2, patience=2, warmup_epochs=1, img_size=min(cfg.img_size, 64))
 
 
-def describe(model: nn.Module, img_size: int) -> str:
-    lines = []
+def describe(cfg: BoostConfig) -> str:
+    """Same format as lab4's results/final/own_model/model_summary.txt: config, torchinfo table (input / output shape
+    and parameters per layer) and, for our own scratch models, the forward-hook trace of every layer. The pretrained
+    backbones have hundreds of layers, so only their block structure (torchinfo depth 2) is listed."""
+    model = build(cfg)
+    lines = [f"Config: {json.dumps(cfg.to_dict())}", ""]
     try:
         from torchinfo import summary
 
-        lines.append(str(summary(model, input_size=(1, 3, img_size, img_size), device="cpu", verbose=0,
-                                 col_names=("input_size", "output_size", "num_params"), depth=3)))
+        lines.append(str(summary(model, input_size=(1, 3, cfg.img_size, cfg.img_size), device="cpu", verbose=0,
+                                 col_names=("input_size", "output_size", "num_params"),
+                                 depth=4 if cfg.track == "scratch" else 2)))
     except Exception as e:  # noqa: BLE001
         lines.append(f"(torchinfo not available: {e})")
+    if cfg.track == "scratch":
+        lines += ["", "Forward-hook trace (layer, type, output shape, parameters):"]
+        for name, kind, shape, n in C.shape_trace(model, cfg.img_size):
+            lines.append(f"  {name:<28} {kind:<18} {str(shape):<22} {n:>12,}")
     lines.append(f"\nTotal parameters: {C.count_params(model):,}")
     return "\n".join(lines)
+
+
+def complete_summary(summary: dict, oof_prob: np.ndarray, labels: np.ndarray) -> dict:
+    """Adds the lab4 summary keys (cv_acc_mean, cv_val_loss_mean, oof_f1, oof_acc) so both tables have the same
+    columns. In the boost the OOF predictions include TTA, so oof_f1 / oof_acc are the TTA values."""
+    rows = summary["folds"]
+    summary["cv_acc_mean"] = float(np.mean([r["val_acc"] for r in rows]))
+    summary["cv_val_loss_mean"] = float(np.mean([r["val_loss"] for r in rows]))
+    mask = ~np.isnan(oof_prob[:, 0])
+    pred = oof_prob[mask].argmax(1)
+    summary["oof_f1"] = float(f1_score(labels[mask], pred, average="macro"))
+    summary["oof_acc"] = float(accuracy_score(labels[mask], pred))
+    return summary
+
+
+def oof_pred_from_prob(oof_prob: np.ndarray) -> np.ndarray:
+    """lab4 format: predicted class per image, -1 for the images without an OOF prediction (the test set)."""
+    pred = np.full(len(oof_prob), -1, dtype=np.int64)
+    mask = ~np.isnan(oof_prob[:, 0])
+    pred[mask] = oof_prob[mask].argmax(1)
+    return pred
 
 
 def run_experiment(ctx: Ctx, cfg: BoostConfig) -> dict:
@@ -379,16 +411,17 @@ def run_experiment(ctx: Ctx, cfg: BoostConfig) -> dict:
         "n_params": n_params, "size_mb": size_mb, "n_folds": len(ctx.folds), "device": str(ctx.device),
         "hardware": C.hardware_info().get("gpu" if ctx.device.type != "cpu" else "cpu"), "folds": rows,
     }
+    complete_summary(summary, oof_prob, np.array(splits["labels"]))
     cm = confusion_matrix(true, pred, labels=range(C.N_CLASSES))
     summary["confusion_matrix"] = cm.tolist()
     np.save(out / "oof_prob.npy", oof_prob.astype(np.float16))
+    np.save(out / "oof_pred.npy", oof_pred_from_prob(oof_prob))
     (out / "history.json").write_text(json.dumps(histories))
     C.plot_curves(histories, [r["best_epoch"] for r in rows], f"{cfg.exp_id}: {cfg.description[:110]}",
                   out / "curves.png")
     C.plot_confusion(cm, f"{cfg.exp_id}: OOF confusion matrix with TTA (macro-F1 {summary['oof_f1_tta']:.3f})",
                      out / "confusion_matrix.png")
-    if cfg.track == "scratch":
-        (out / "model_summary.txt").write_text(describe(build(cfg), cfg.img_size), encoding="utf-8")
+    (out / "model_summary.txt").write_text(describe(cfg), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     return summary
 
@@ -449,6 +482,12 @@ def plot_cm(true, pred, title, path):
     return cm
 
 
+def test_report(true, prob, cm) -> dict:
+    """Per-class precision / recall / F1 and the confusion matrix, like lab4's results/final/*/summary.json."""
+    return {"report_tta": classification_report(true, prob.argmax(1), target_names=C.CLASSES, output_dict=True),
+            "confusion_matrix_tta": np.asarray(cm).tolist()}
+
+
 def step_test(ctx: Ctx):
     """Each model family: softmax average of its fold models on the hold-out test set, with and without TTA."""
     splits = C.load_splits()
@@ -474,13 +513,15 @@ def step_test(ctx: Ctx):
         plain, tta = plain / len(paths), tta / len(paths)
         out.mkdir(parents=True, exist_ok=True)
         np.save(out / "test_prob_tta.npy", tta.astype(np.float32))
+        np.save(out / "test_prob_plain.npy", plain.astype(np.float32))
         res = {"exp_id": m["exp_id"], "track": m["track"], "source": m["source"], "n_models": len(paths)}
         for tag, prob in (("plain", plain), ("tta", tta)):
             pred = prob.argmax(1)
             res[f"test_f1_{tag}"] = float(f1_score(true, pred, average="macro"))
             res[f"test_acc_{tag}"] = float(accuracy_score(true, pred))
-        plot_cm(true, tta.argmax(1), f"{m['exp_id']}: test, {len(paths)} fold models + TTA "
-                                     f"(macro-F1 {res['test_f1_tta']:.3f})", out / "test_cm_tta.png")
+        cm = plot_cm(true, tta.argmax(1), f"{m['exp_id']}: test, {len(paths)} fold models + TTA "
+                                          f"(macro-F1 {res['test_f1_tta']:.3f})", out / "test_cm_tta.png")
+        res.update(test_report(true, tta, cm))
         (out / "summary.json").write_text(json.dumps(res, indent=1))
         C.log.info("  %-24s test macro-F1 %.4f  with TTA %.4f", m["exp_id"], res["test_f1_plain"], res["test_f1_tta"])
         if ctx.device.type == "cuda":
@@ -540,6 +581,131 @@ def step_ensemble(ctx: Ctx):
     C.log.info("Wrote %d combinations to %s", len(df), (ctx.results / "ensembles.csv").name)
     (ctx.results / "submission.json").write_text(json.dumps(
         {t: {k: v for k, v in c.items() if k not in ("report",)} for t, c in chosen.items()}, indent=1))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Report: the same tables and files as lab4 (and back-filling them for runs made before they existed)
+# ----------------------------------------------------------------------------------------------------------------------
+
+def step_report(ctx: Ctx):
+    splits = C.load_splits()
+    labels = np.array(splits["labels"])
+    C.log.info("== Report: per-run files, test reports, experiments.csv, analysis ==")
+
+    rows = []
+    for cfg in SCRATCH + PRETRAINED:
+        cfg = ctx.adapt(cfg)
+        out = ctx.results / "runs" / cfg.exp_id
+        if not (out / "summary.json").exists():
+            continue
+        summary = json.loads((out / "summary.json").read_text())
+        oof_prob = np.load(out / "oof_prob.npy").astype(np.float32)
+        if "oof_f1" not in summary:
+            complete_summary(summary, oof_prob, labels)
+            (out / "summary.json").write_text(json.dumps(summary, indent=1))
+        if not (out / "oof_pred.npy").exists():
+            np.save(out / "oof_pred.npy", oof_pred_from_prob(oof_prob))
+        ms = out / "model_summary.txt"
+        if not ms.exists() or not ms.read_text(encoding="utf-8").startswith("Config:"):   # old format: rewrite
+            ms.write_text(describe(cfg), encoding="utf-8")
+
+        row = {k: ("-".join(map(str, v)) if isinstance(v, list) else v) for k, v in summary["config"].items()}
+        row.update({k: v for k, v in summary.items() if k not in ("config", "folds", "confusion_matrix")})
+        test = ctx.results / "test" / cfg.exp_id / "summary.json"
+        if test.exists():
+            t = json.loads(test.read_text())
+            row.update({k: t[k] for k in ("test_f1_plain", "test_acc_plain", "test_f1_tta", "test_acc_tta")})
+        rows.append(row)
+
+    # test summaries: per-class report + confusion matrix (lab4 format), from the saved TTA probabilities
+    true = labels[splits["test"]]
+    for path in sorted((ctx.results / "test").glob("*/summary.json")):
+        t = json.loads(path.read_text())
+        if "report_tta" not in t:
+            prob = np.load(path.parent / "test_prob_tta.npy")
+            t.update(test_report(true, prob, confusion_matrix(true, prob.argmax(1), labels=range(C.N_CLASSES))))
+            path.write_text(json.dumps(t, indent=1))
+
+    df = pd.DataFrame(rows)
+    if len(df):
+        df = df.sort_values(["track", "cv_f1_mean"], ascending=[False, False])
+        df.to_csv(ctx.results / "experiments.csv", index=False)
+        C.log.info("  experiments.csv: %d experiments", len(df))
+        analysis(ctx, df, splits)
+
+
+def analysis(ctx: Ctx, df: pd.DataFrame, splits: dict):
+    """results/analysis/: quality vs training time (lab4 + boost, like lab4's f1_vs_time.png) and how the boost models
+    do on lab4's hardest images (results/analysis/hardest_images.json)."""
+    import matplotlib.pyplot as plt
+
+    out = ctx.results / "analysis"
+    out.mkdir(parents=True, exist_ok=True)
+    lab4 = pd.read_csv(C.RESULTS_DIR / "experiments.csv")
+    fig, ax = plt.subplots(figsize=(11, 5.8))
+    groups = [("lab4 grid + stage I (64 / 128 px)", "#b9c6d6", lab4[lab4.stage != "BONUS"]),
+              ("lab4 bonus (ConvNeXt-Tiny)", "#7fb8a8", lab4[lab4.stage == "BONUS"]),
+              ("boost, scratch", "#ee7733", df[df.track == "scratch"]),
+              ("boost, pretrained", "#11b090", df[df.track == "pretrained"])]
+    for label, colour, d in groups:
+        ax.scatter(d.train_time_total_s, d.cv_f1_mean, s=46 if label.startswith("boost") else 30, color=colour,
+                   edgecolor="white", linewidth=0.8, label=label, zorder=3)
+    names = {"S_flowernet_recipe_128": "lab4 architecture, new recipe", "S_resflownet_160": "ResFlowerNet 160 px",
+             "S_resflownet_large_192": "ResFlowerNet-L 192 px", "P_convnext_small_224": "ConvNeXt-Small",
+             "P_effnetv2_s_224": "EfficientNetV2-S", "P_convnext_base_224": "ConvNeXt-Base"}
+    offsets = {"S_resflownet_160": (-20, -14), "S_resflownet_large_192": (-60, 8), "P_convnext_small_224": (-70, 7),
+               "P_convnext_base_224": (6, -10), "P_effnetv2_s_224": (4, -13)}
+    for _, r in df.iterrows():
+        ax.annotate(names.get(r.exp_id, r.exp_id), (r.train_time_total_s, r.cv_f1_mean),
+                    xytext=offsets.get(r.exp_id, (6, -3)), textcoords="offset points", fontsize=8.5, color="#333333")
+    for exp_id, text, off in (("I_combined_128_long", "lab4 best own model", (6, -10)),
+                              ("X_convnext_tiny_224", "ConvNeXt-Tiny (lab4)", (-118, -3))):
+        r = lab4[lab4.exp_id == exp_id].iloc[0]
+        ax.annotate(text, (r.train_time_total_s, r.cv_f1_mean), xytext=off, textcoords="offset points",
+                    fontsize=8.5, color="#555555")
+    ax.set_xscale("log")
+    ax.set_xlabel("Total training time for 5 folds (s, log scale, RTX 4060 Laptop GPU)")
+    ax.set_ylabel("CV macro-F1 (mean of the 5 folds)")
+    ax.set_title("Quality vs training time: lab4 grid and bonus boost", loc="left")
+    ax.grid(color="#e5e5e5", zorder=0)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.legend(loc="lower right", frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "f1_vs_time.png", dpi=100)
+    plt.close(fig)
+
+    # lab4's hardest CV images: how many of them does each boost model / submission get right (out-of-fold)?
+    hard_path = C.RESULTS_DIR / "analysis" / "hardest_images.json"
+    if not hard_path.exists():
+        return
+    labels = np.array(splits["labels"])
+    hard70 = np.array([h["i"] for h in json.loads(hard_path.read_text())])
+    own = pd.read_csv(C.RESULTS_DIR / "experiments.csv")
+    own = [e for e in own.exp_id if e != REFERENCES["pretrained"]]
+    preds = np.stack([np.load(C.RESULTS_DIR / "runs" / e / "oof_pred.npy") for e in own])
+    cv = preds[0] >= 0
+    wrong = np.zeros(len(labels))
+    wrong[cv] = (preds[:, cv] != labels[cv]).mean(0)
+    hard75 = np.where(cv & (wrong >= 0.75))[0]
+    items = [(e, C.RESULTS_DIR / "runs" / e / "oof_pred.npy") for e in REFERENCES.values()]
+    items += [(e, ctx.results / "runs" / e / "oof_pred.npy") for e in df.exp_id]
+    res = []
+    for name, path in items:
+        pred = np.load(path)
+        res.append({"model": name, "right_of_70_missed_by_all_lab4_models": int((pred[hard70] == labels[hard70]).sum()),
+                    "right_of_434_missed_by_75pct": int((pred[hard75] == labels[hard75]).sum())})
+    sub = json.loads((ctx.results / "submission.json").read_text()) if (ctx.results / "submission.json").exists() else {}
+    for track, s in sub.items():
+        members = s["members"].split(" + ")
+        probs = [np.load((C.RESULTS_DIR if m in REFERENCES.values() else ctx.results) / "runs" / m / "oof_prob.npy")
+                 .astype(np.float32) for m in members]
+        pred = np.mean(probs, 0).argmax(1)
+        res.append({"model": f"submission ({track}): {s['members']}",
+                    "right_of_70_missed_by_all_lab4_models": int((pred[hard70] == labels[hard70]).sum()),
+                    "right_of_434_missed_by_75pct": int((pred[hard75] == labels[hard75]).sum())})
+    pd.DataFrame(res).to_csv(out / "hardest_images_check.csv", index=False)
+    C.log.info("  analysis: f1_vs_time.png, hardest_images_check.csv")
 
 
 # ----------------------------------------------------------------------------------------------------------------------

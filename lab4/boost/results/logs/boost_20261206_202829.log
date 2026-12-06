@@ -1,0 +1,7 @@
+20:28:30  Lab 4 boost | steps ['report'] | device cuda | smoke False | log boost_20261206_202829.log
+20:28:30  Hardware: {"os": "Windows 11", "python": "3.12.10", "torch": "2.11.0+cu128", "cpu": "Intel(R) Core(TM) i9-14900HX", "cpu_threads": 24, "cuda_available": true, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "gpu_memory_gb": 8.0, "cuda_version": "12.8", "cudnn_version": 91900}
+20:28:30  == Report: per-run files, test reports, experiments.csv, analysis ==
+20:28:30    experiments.csv: 6 experiments
+20:28:30    analysis: f1_vs_time.png, hardest_images_check.csv
+20:28:30  == step report finished in 0.0 min ==
+20:28:30  ALL DONE in 0.0 min.

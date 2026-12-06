@@ -484,7 +484,8 @@ submission number is the own-model ensemble (test macro-F1 **0.874**).
 
 After the grid we tried to raise the bonus score on the **same folds and test set**, for both model families (in case
 pretrained models don't count). Code, all tables and the per-fold results: **[boost/README.md](boost/README.md)**;
-outputs in [boost/results/](boost/results/). Run on the same RTX 4060 Laptop GPU (scratch 129 min, pretrained 59 min).
+how every model works and what each choice means: **[boost/BOOST_EXPLAINED.md](boost/BOOST_EXPLAINED.md)**;
+outputs in [boost/results/](boost/results/) (same structure as `results/`, including `experiments.csv`). Run on the same RTX 4060 Laptop GPU (scratch 129 min, pretrained 59 min).
 
 **What changed.** Training recipe: AdamW, warm-up + cosine learning-rate decay, label smoothing 0.1, MixUp / CutMix
 (scratch only), mixed precision. **ResFlowerNet**: our own residual CNN (stem + 4 stages of residual blocks, global
@@ -531,5 +532,11 @@ only by the out-of-fold macro-F1 on the CV images**; the test set is used once p
 3. **Test scores of single models disagree with their CV ranking** (e.g. EfficientNetV2-S: lowest CV, best test).
    With 551 test images one error is 0.2 points, and the standard error is ≈ 1.2 points (scratch) / 0.5 points
    (pretrained). That is why every choice was made on the 3,119 CV images and the test set was only reported.
-4. **Bonus number to report:** **0.987** test macro-F1 if pretrained models are allowed, otherwise **0.916** for our
+4. **Averaging follows the majority.** Of the 70 images that all 58 lab4 models missed (§9), ResFlowerNet-L alone
+   gets 18 right but the scratch ensemble only 8; the pretrained models get 49–56 right
+   ([hardest_images_check.csv](boost/results/analysis/hardest_images_check.csv)). Ensembles win on the images where
+   their members disagree, not on the ones they all find hard.
+5. **Bonus number to report:** **0.987** test macro-F1 if pretrained models are allowed, otherwise **0.916** for our
    own models trained from scratch.
+
+![quality vs training time, lab4 and boost](boost/results/analysis/f1_vs_time.png)

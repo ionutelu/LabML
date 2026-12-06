@@ -155,7 +155,7 @@ stage A–H changes in the network (and why) is in **[STAGES_EXPLAINED.md](STAGE
 | Images misclassified by most models | §9 |
 | CPU vs GPU | §10 |
 | Bonus: transfer learning | §11 |
-| Bonus boost: recipe, ResFlowerNet, bigger backbones, ensembles | §13 |
+| Bonus boost: recipe, ResFlowerNet, bigger backbones, ensembles | §13, explained in [boost/BOOST_EXPLAINED.md](boost/BOOST_EXPLAINED.md) |
 
 The bonus model is an ImageNet-pretrained **ConvNeXt-Tiny** (torchvision), fine-tuned at 224 px: AdamW,
 lr 1e-4, weight decay 0.05, max 15 epochs, patience 4, mixed precision. It uses the same folds and the same test set,
@@ -177,6 +177,7 @@ with the instructor that pretrained models count for the bonus.**
 | 2026-12-06 | STAGES_EXPLAINED.md added: plain explanation of every stage A–H (hyperparameters, variants, results) |
 | 2026-12-06 | `make_analysis_figures.py` committed: re-creates `results/analysis/` (f1_vs_time.png, hardest_images.json / .png) from the committed results only |
 | 2026-12-06 | Bonus boost in a separate folder `boost/` (reuses `common.py` unchanged, same folds and test set). Two tracks so the bonus counts either way: from scratch (new recipe + ResFlowerNet) and pretrained (ConvNeXt-Small / -Base, EfficientNetV2-S). Submission per track = the ensemble with the best out-of-fold macro-F1; the test set is not used for any choice |
+| 2026-12-06 | Boost outputs brought to the lab4 structure (`experiments.csv`, `oof_pred.npy`, `model_summary.txt` for every model, test reports, `analysis/`) by a `report` step; BOOST_EXPLAINED.md explains every boost model and choice |
 
 ---
 

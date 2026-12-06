@@ -1,0 +1,11 @@
+model,right_of_70_missed_by_all_lab4_models,right_of_434_missed_by_75pct
+I_combined_128_long,0,155
+X_convnext_tiny_224,53,369
+S_resflownet_large_192,18,227
+S_resflownet_160,16,221
+S_flowernet_recipe_128,7,204
+P_convnext_small_224,56,384
+P_convnext_base_224,56,382
+P_effnetv2_s_224,49,373
+submission (scratch): I_combined_128_long + S_flowernet_recipe_128 + S_resflownet_160 + S_resflownet_large_192,8,221
+submission (pretrained): P_convnext_small_224 + P_effnetv2_s_224 + P_convnext_base_224,55,390
