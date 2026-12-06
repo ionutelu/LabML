@@ -1,0 +1,10 @@
+{
+ "exp_id": "P_convnext_small_224",
+ "track": "pretrained",
+ "source": "boost",
+ "n_models": 5,
+ "test_f1_plain": 0.9812339951929735,
+ "test_acc_plain": 0.9818511796733213,
+ "test_f1_tta": 0.9794375441948049,
+ "test_acc_tta": 0.9800362976406534
+}

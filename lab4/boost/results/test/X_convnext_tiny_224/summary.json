@@ -1,0 +1,10 @@
+{
+ "exp_id": "X_convnext_tiny_224",
+ "track": "pretrained",
+ "source": "lab4",
+ "n_models": 5,
+ "test_f1_plain": 0.9721742355879558,
+ "test_acc_plain": 0.9727767695099818,
+ "test_f1_tta": 0.9721461221823049,
+ "test_acc_tta": 0.9727767695099818
+}

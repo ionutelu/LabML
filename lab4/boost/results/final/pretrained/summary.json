@@ -1,0 +1,93 @@
+{
+ "track": "pretrained",
+ "members": "P_convnext_small_224 + P_effnetv2_s_224 + P_convnext_base_224",
+ "n_members": 3,
+ "oof_images": 3119,
+ "oof_f1": 0.9748199430421745,
+ "oof_acc": 0.9753126001923693,
+ "test_f1": 0.9870735298919566,
+ "test_acc": 0.9872958257713249,
+ "chosen_by": "highest out-of-fold macro-F1 on the 3119 CV images",
+ "confusion_matrix": [
+  [
+   93,
+   1,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   135,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   94,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   103,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   119
+  ]
+ ],
+ "report": {
+  "daisy": {
+   "precision": 0.9893617021276596,
+   "recall": 0.9789473684210527,
+   "f1-score": 0.9841269841269841,
+   "support": 95.0
+  },
+  "dandelion": {
+   "precision": 0.9782608695652174,
+   "recall": 1.0,
+   "f1-score": 0.989010989010989,
+   "support": 135.0
+  },
+  "roses": {
+   "precision": 0.9894736842105263,
+   "recall": 0.9791666666666666,
+   "f1-score": 0.9842931937172775,
+   "support": 96.0
+  },
+  "sunflowers": {
+   "precision": 1.0,
+   "recall": 0.9809523809523809,
+   "f1-score": 0.9903846153846154,
+   "support": 105.0
+  },
+  "tulips": {
+   "precision": 0.9834710743801653,
+   "recall": 0.9916666666666667,
+   "f1-score": 0.9875518672199171,
+   "support": 120.0
+  },
+  "accuracy": 0.9872958257713249,
+  "macro avg": {
+   "precision": 0.9881134660567138,
+   "recall": 0.9861466165413534,
+   "f1-score": 0.9870735298919566,
+   "support": 551.0
+  },
+  "weighted avg": {
+   "precision": 0.9874057744160842,
+   "recall": 0.9872958257713249,
+   "f1-score": 0.9872909297407991,
+   "support": 551.0
+  }
+ }
+}

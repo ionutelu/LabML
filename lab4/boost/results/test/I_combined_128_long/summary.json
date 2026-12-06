@@ -1,0 +1,10 @@
+{
+ "exp_id": "I_combined_128_long",
+ "track": "scratch",
+ "source": "lab4",
+ "n_models": 5,
+ "test_f1_plain": 0.8739649858018265,
+ "test_acc_plain": 0.8747731397459165,
+ "test_f1_tta": 0.8764616566106073,
+ "test_acc_tta": 0.8765880217785844
+}

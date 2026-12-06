@@ -32,6 +32,8 @@ All quality numbers are **macro-F1** (mean over the 5 classes). "CV F1" = mean �
   because those models already exist from cross-validation.
 - The pretrained ConvNeXt is in a different league (0.972). It is reported separately because it is not
   "our" architecture (see §11).
+- **After the grid** (§13, `boost/`): a better training recipe, our own residual CNN and ensembles raise the
+  from-scratch test macro-F1 to **0.916**, and larger pretrained backbones raise the pretrained one to **0.987**.
 
 ---
 
@@ -469,8 +471,65 @@ submission number is the own-model ensemble (test macro-F1 **0.874**).
 
 ### What we would try next
 
-- Train the best model longer (val F1 was still rising) and at 160–224 px.
-- Early stopping on validation **F1** instead of loss, or a learning-rate schedule (cosine / ReduceLROnPlateau),
-  to deal with the noisy validation loss at 128 px.
+- ~~Train the best model longer (val F1 was still rising) and at 160–224 px.~~ Done in §13: +2.7 to +3.7 points CV.
+- Early stopping on validation **F1** instead of loss. ~~Or a learning-rate schedule (cosine / ReduceLROnPlateau),
+  to deal with the noisy validation loss at 128 px.~~ Cosine schedule done in §13.
 - Repeat the top 3–4 configs with a second seed to separate real effects from noise.
-- Test-time augmentation (average over flips / crops), which helps in the same way as the fold ensemble.
+- ~~Test-time augmentation (average over flips / crops), which helps in the same way as the fold ensemble.~~ Done in
+  §13: flip TTA gives ≈ 0, because the models are already trained with flips. Crops were not tried.
+
+---
+
+## 13. Bonus boost: better recipe, own residual CNN, bigger backbones, ensembles
+
+After the grid we tried to raise the bonus score on the **same folds and test set**, for both model families (in case
+pretrained models don't count). Code, all tables and the per-fold results: **[boost/README.md](boost/README.md)**;
+outputs in [boost/results/](boost/results/). Run on the same RTX 4060 Laptop GPU (scratch 129 min, pretrained 59 min).
+
+**What changed.** Training recipe: AdamW, warm-up + cosine learning-rate decay, label smoothing 0.1, MixUp / CutMix
+(scratch only), mixed precision. **ResFlowerNet**: our own residual CNN (stem + 4 stages of residual blocks, global
+average pooling instead of flatten). Bigger ImageNet backbones. Flip TTA. Ensembles across architectures, **chosen
+only by the out-of-fold macro-F1 on the CV images**; the test set is used once per model, to report.
+
+### 13.1 From scratch
+
+| Model | Input | Params | CV macro-F1 | Test (5 fold models) |
+|---|---|---|---|---|
+| lab4 `I_combined_128_long` | 128 px | 1.2 M | 0.839 ± 0.016 | 0.874 |
+| Same architecture, new recipe (`S_flowernet_recipe_128`) | 128 px | 1.2 M | 0.866 ± 0.011 | 0.897 |
+| ResFlowerNet (`S_resflownet_160`) | 160 px | 7.7 M | 0.870 ± 0.012 | 0.930 |
+| ResFlowerNet-L (`S_resflownet_large_192`) | 192 px | 12.3 M | **0.877 ± 0.014** | 0.919 |
+| **Ensemble of all 4 (submission, chosen by CV)** | | | **0.895** (OOF) | **0.916** (acc 0.915) |
+
+- **The training recipe was the bottleneck, not the architecture**: the same 1.2 M-parameter network gains
+  **+2.7 points** CV from the recipe alone. This confirms §4: the grid's models were limited by their training budget.
+- Residual blocks + global average pooling + higher resolution add another +0.4 (160 px) to +1.0 points (192 px).
+  The large model is ahead of or tied with the others on every fold, but it costs 8× the time (16 min per fold).
+- **The ensemble adds +1.9 points CV** over the best single model. Even the weaker lab4 model improves it, because its
+  errors differ from those of the residual networks.
+- Test-set errors: 69 → **47 of 551**. Roses ↔ tulips is still the main confusion (12 of the 47).
+
+### 13.2 Pretrained
+
+| Backbone | Params | CV macro-F1 | Test (5 fold models) |
+|---|---|---|---|
+| ConvNeXt-Tiny (§11) | 27.8 M | 0.961 ± 0.004 | 0.972 |
+| ConvNeXt-Small | 49.5 M | **0.970 ± 0.005** | 0.981 |
+| EfficientNetV2-S | 20.2 M | 0.963 ± 0.006 | 0.987 |
+| ConvNeXt-Base | 87.6 M | 0.968 ± 0.003 | 0.980 |
+| **Ensemble Small + EfficientNetV2-S + Base (submission, chosen by CV)** | | **0.975** (OOF) | **0.987** (acc 0.987) |
+
+- Small beats Tiny on all 5 folds; Base (1.8× Small's size) is **not** better than Small. As in §12 ("bigger is not
+  better"), on 3,119 images extra capacity stops paying off.
+- Test-set errors: 15 → **7 of 551**, spread over all classes.
+
+### 13.3 What it means
+
+1. **Ensembles of different architectures beat bigger single models** in both tracks, at no extra training cost
+   (the fold models already exist).
+2. **Flip TTA gives nothing** to models trained with random flips.
+3. **Test scores of single models disagree with their CV ranking** (e.g. EfficientNetV2-S: lowest CV, best test).
+   With 551 test images one error is 0.2 points, and the standard error is ≈ 1.2 points (scratch) / 0.5 points
+   (pretrained). That is why every choice was made on the 3,119 CV images and the test set was only reported.
+4. **Bonus number to report:** **0.987** test macro-F1 if pretrained models are allowed, otherwise **0.916** for our
+   own models trained from scratch.

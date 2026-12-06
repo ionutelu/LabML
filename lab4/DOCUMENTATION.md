@@ -9,6 +9,9 @@ What we did for Lab 4, the decisions we made and why. Update this file whenever 
 > **Status (2026-12-02):** the full run finished on the teammate's PC (i9-14900HX + RTX 4060 Laptop GPU, ~85 min).
 > Results and their interpretation: **[ANALYSIS.md](ANALYSIS.md)**. Best own model: CV macro-F1 0.839, test macro-F1
 > 0.848 (single) / 0.874 (ensemble of the 5 fold models). Bonus ConvNeXt-Tiny: test macro-F1 0.972.
+>
+> **Update (2026-12-06), bonus boost ([boost/README.md](boost/README.md), ANALYSIS.md §13):** better recipe, own
+> residual CNN and ensembles. Test macro-F1 **0.916** trained from scratch, **0.987** with pretrained backbones.
 
 ---
 
@@ -152,6 +155,7 @@ stage A–H changes in the network (and why) is in **[STAGES_EXPLAINED.md](STAGE
 | Images misclassified by most models | §9 |
 | CPU vs GPU | §10 |
 | Bonus: transfer learning | §11 |
+| Bonus boost: recipe, ResFlowerNet, bigger backbones, ensembles | §13 |
 
 The bonus model is an ImageNet-pretrained **ConvNeXt-Tiny** (torchvision), fine-tuned at 224 px: AdamW,
 lr 1e-4, weight decay 0.05, max 15 epochs, patience 4, mixed precision. It uses the same folds and the same test set,
@@ -172,6 +176,7 @@ with the instructor that pretrained models count for the bonus.**
 | 2026-12-02 | Results analysed in ANALYSIS.md; extra outputs (hardest images, quality-vs-time chart) in `results/analysis/` |
 | 2026-12-06 | STAGES_EXPLAINED.md added: plain explanation of every stage A–H (hyperparameters, variants, results) |
 | 2026-12-06 | `make_analysis_figures.py` committed: re-creates `results/analysis/` (f1_vs_time.png, hardest_images.json / .png) from the committed results only |
+| 2026-12-06 | Bonus boost in a separate folder `boost/` (reuses `common.py` unchanged, same folds and test set). Two tracks so the bonus counts either way: from scratch (new recipe + ResFlowerNet) and pretrained (ConvNeXt-Small / -Base, EfficientNetV2-S). Submission per track = the ensemble with the best out-of-fold macro-F1; the test set is not used for any choice |
 
 ---
 
@@ -195,4 +200,4 @@ with the instructor that pretrained models count for the bonus.**
 | Images misclassified by most models + explanation | ANALYSIS.md §9, `results/analysis/` | ✅ |
 | 5-fold CV, same seed | `processed_data/splits.json` | ✅ |
 | CPU vs GPU for 3–4 experiments, hardware noted | `results/benchmark.csv`, ANALYSIS.md §10 | ✅ |
-| Bonus: best macro-F1 | ANALYSIS.md §8, §11 | ✅ |
+| Bonus: best macro-F1 | ANALYSIS.md §8, §11, §13; `boost/` (test macro-F1 0.916 from scratch, 0.987 pretrained) | ✅ |

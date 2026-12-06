@@ -1,0 +1,10 @@
+{
+ "exp_id": "P_effnetv2_s_224",
+ "track": "pretrained",
+ "source": "boost",
+ "n_models": 5,
+ "test_f1_plain": 0.9871190617379566,
+ "test_acc_plain": 0.9872958257713249,
+ "test_f1_tta": 0.9855483964269467,
+ "test_acc_tta": 0.985480943738657
+}

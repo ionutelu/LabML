@@ -1,0 +1,10 @@
+{
+ "exp_id": "S_resflownet_160",
+ "track": "scratch",
+ "source": "boost",
+ "n_models": 5,
+ "test_f1_plain": 0.929811418242046,
+ "test_acc_plain": 0.9292196007259528,
+ "test_f1_tta": 0.9241889638509356,
+ "test_acc_tta": 0.9237749546279492
+}

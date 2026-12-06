@@ -1,0 +1,10 @@
+{
+ "exp_id": "S_flowernet_recipe_128",
+ "track": "scratch",
+ "source": "boost",
+ "n_models": 5,
+ "test_f1_plain": 0.8968016960826846,
+ "test_acc_plain": 0.896551724137931,
+ "test_f1_tta": 0.9025529115283908,
+ "test_acc_tta": 0.9019963702359347
+}

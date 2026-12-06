@@ -1,0 +1,182 @@
+[
+ {
+  "exp_id": "S_flowernet_recipe_128",
+  "track": "scratch",
+  "description": "lab4 best architecture (I_combined_128_long) with the new recipe: AdamW + cosine + label smoothing + MixUp/CutMix, 128 px",
+  "arch": "flowernet",
+  "img_size": 128,
+  "epochs": 100,
+  "patience": 25,
+  "lr": 0.002,
+  "weight_decay": 0.05,
+  "batch_size": 64,
+  "warmup_epochs": 3,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.5,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   384
+  ],
+  "depths": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "dropout": 0.3
+ },
+ {
+  "exp_id": "S_resflownet_160",
+  "track": "scratch",
+  "description": "ResFlowerNet: own residual CNN (stem + 4 stages of residual blocks + global average pooling), same recipe, 160 px",
+  "arch": "resflownet",
+  "img_size": 160,
+  "epochs": 100,
+  "patience": 25,
+  "lr": 0.002,
+  "weight_decay": 0.05,
+  "batch_size": 64,
+  "warmup_epochs": 3,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.5,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   384
+  ],
+  "depths": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "dropout": 0.3
+ },
+ {
+  "exp_id": "S_resflownet_large_192",
+  "track": "scratch",
+  "description": "ResFlowerNet-L: wider and deeper (64-128-256-512 channels, 2-2-3-2 blocks, 12.3M params), same recipe, 192 px",
+  "arch": "resflownet",
+  "img_size": 192,
+  "epochs": 100,
+  "patience": 25,
+  "lr": 0.002,
+  "weight_decay": 0.05,
+  "batch_size": 64,
+  "warmup_epochs": 3,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.5,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   512
+  ],
+  "depths": [
+   2,
+   2,
+   3,
+   2
+  ],
+  "dropout": 0.3
+ },
+ {
+  "exp_id": "P_convnext_small_224",
+  "track": "pretrained",
+  "description": "ImageNet-pretrained ConvNeXt-Small, fine-tuned, 224 px",
+  "arch": "convnext_small",
+  "img_size": 224,
+  "epochs": 12,
+  "patience": 4,
+  "lr": 0.0001,
+  "weight_decay": 0.05,
+  "batch_size": 32,
+  "warmup_epochs": 1,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.0,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   384
+  ],
+  "depths": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "dropout": 0.3
+ },
+ {
+  "exp_id": "P_effnetv2_s_224",
+  "track": "pretrained",
+  "description": "ImageNet-pretrained EfficientNetV2-S, fine-tuned, 224 px",
+  "arch": "efficientnet_v2_s",
+  "img_size": 224,
+  "epochs": 12,
+  "patience": 4,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch_size": 32,
+  "warmup_epochs": 1,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.0,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   384
+  ],
+  "depths": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "dropout": 0.3
+ },
+ {
+  "exp_id": "P_convnext_base_224",
+  "track": "pretrained",
+  "description": "ImageNet-pretrained ConvNeXt-Base, fine-tuned, 224 px",
+  "arch": "convnext_base",
+  "img_size": 224,
+  "epochs": 12,
+  "patience": 4,
+  "lr": 8e-05,
+  "weight_decay": 0.05,
+  "batch_size": 24,
+  "warmup_epochs": 1,
+  "label_smoothing": 0.1,
+  "mix_prob": 0.0,
+  "aug": "full",
+  "amp": true,
+  "widths": [
+   64,
+   128,
+   256,
+   384
+  ],
+  "depths": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "dropout": 0.3
+ }
+]
