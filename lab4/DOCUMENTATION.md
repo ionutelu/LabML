@@ -6,8 +6,9 @@ What we did for Lab 4, the decisions we made and why. Update this file whenever 
 - Setup, run instructions and file overview: [README.md](README.md)
 - Original plan: [PLAN.md](PLAN.md)
 
-> **Status (2026-11-30):** the pipeline is implemented and smoke-tested (Mac, MPS). The full run on the teammate's
-> Windows + NVIDIA PC is pending. Sections marked *TBD* are filled in from `results/` afterwards.
+> **Status (2026-12-02):** the full run finished on the teammate's PC (i9-14900HX + RTX 4060 Laptop GPU, ~85 min).
+> Results and their interpretation: **[ANALYSIS.md](ANALYSIS.md)**. Best own model: CV macro-F1 0.839, test macro-F1
+> 0.848 (single) / 0.874 (ensemble of the 5 fold models). Bonus ConvNeXt-Tiny: test macro-F1 0.972.
 
 ---
 
@@ -135,16 +136,22 @@ comparison, the 5 fold models of the same experiment are also evaluated as an en
 
 ---
 
-## 5. Results — *TBD after the GPU run*
+## 5. Results
 
-### 5.1 Effect of each hyperparameter (stages A–H) — *TBD*
-### 5.2 Training time, parameters and disk size — *TBD*
-### 5.3 Curves and confusion matrices: interpretation — *TBD*
-### 5.4 Best model: layer shapes and parameters — *TBD*
-### 5.5 Test-set result — *TBD*
-### 5.6 Images misclassified by most models — *TBD*
-### 5.7 CPU vs GPU — *TBD*
-### 5.8 Bonus: transfer learning — *TBD*
+All results and their interpretation are in **[ANALYSIS.md](ANALYSIS.md)**. A step-by-step explanation of what each
+stage A–H changes in the network (and why) is in **[STAGES_EXPLAINED.md](STAGES_EXPLAINED.md)**.
+
+| Topic | Section of ANALYSIS.md |
+|---|---|
+| Effect of each hyperparameter (stages A–H) | §3 |
+| Stage I (combined winners) | §4 |
+| Training time, parameters and disk size | §5 |
+| Curves and confusion matrices: interpretation | §6 |
+| Best model: layer shapes and parameters | §7 |
+| Test-set result | §8 |
+| Images misclassified by most models | §9 |
+| CPU vs GPU | §10 |
+| Bonus: transfer learning | §11 |
 
 The bonus model is an ImageNet-pretrained **ConvNeXt-Tiny** (torchvision), fine-tuned at 224 px: AdamW,
 lr 1e-4, weight decay 0.05, max 15 epochs, patience 4, mixed precision. It uses the same folds and the same test set,
@@ -161,6 +168,9 @@ with the instructor that pretrained models count for the bonus.**
 | 2026-11-30 | Separate `lab4/.venv` + `requirements.txt` instead of the repo's poetry environment: PyTorch CUDA wheels come from their own index and differ per OS, so they don't belong in the shared lock file |
 | 2026-11-30 | Dataset downloaded directly (no TensorFlow), cached at 64 / 128 / 224 px as tensors on the GPU |
 | 2026-11-30 | Staged grid (≈ 58 experiments) instead of a full grid; 15 % hold-out test set + 5-fold CV with fixed, committed splits |
+| 2026-12-01 | Full run on the teammate's RTX 4060 Laptop GPU (one crash of the PC, resumed from the saved summaries) |
+| 2026-12-02 | Results analysed in ANALYSIS.md; extra outputs (hardest images, quality-vs-time chart) in `results/analysis/` |
+| 2026-12-06 | STAGES_EXPLAINED.md added: plain explanation of every stage A–H (hyperparameters, variants, results) |
 
 ---
 
@@ -168,20 +178,20 @@ with the instructor that pretrained models count for the bonus.**
 
 | Requirement | Where | Status |
 |---|---|---|
-| PyTorch + GPU set up | README, `check_env.py` | ✅ code / ⏳ run |
+| PyTorch + GPU set up | README, `check_env.py` | ✅ |
 | Flowers dataset, downscaled / batched | `common.build_cache`, §3 | ✅ |
-| Grid: 1–3 hidden layers, 0–6 conv, ± pooling, neurons | stages A, B | ✅ code / ⏳ run |
-| Activations, learning rates, L1, L2 | stages C, D, E | ✅ code / ⏳ run |
-| ± batch norm, recurrence, dropout 0–0.5 | stages F, H | ✅ code / ⏳ run |
-| Augmentation | stage G, §3 | ✅ code / ⏳ run |
+| Grid: 1–3 hidden layers, 0–6 conv, ± pooling, neurons | stages A, B | ✅ |
+| Activations, learning rates, L1, L2 | stages C, D, E | ✅ |
+| ± batch norm, recurrence, dropout 0–0.5 | stages F, H | ✅ |
+| Augmentation | stage G, §3 | ✅ |
 | Early stopping | §4.2 | ✅ |
-| Vector / matrix sizes of the best model | `results/final/own_model/model_summary.txt` (torchinfo + hook trace) | ⏳ |
-| Parameter count per model | `experiments.csv: n_params` | ⏳ |
-| Effect on quality and training time | §5.1–5.2 | ⏳ |
-| Save models, compare disk sizes | `experiments.csv: size_mb`, `models/` | ⏳ |
-| Train/val loss and macro-F1 per epoch, confusion matrix, **all** experiments | `results/runs/*/curves.png`, `confusion_matrix.png` | ⏳ |
-| Interpretation of the plots | §5.3 | ⏳ |
-| Images misclassified by most models + explanation | `oof_pred.npy` of all experiments, §5.6 | ⏳ |
+| Vector / matrix sizes of the best model | `results/final/own_model/model_summary.txt` (torchinfo + hook trace) | ✅ |
+| Parameter count per model | `experiments.csv: n_params` | ✅ |
+| Effect on quality and training time | ANALYSIS.md §3–5 | ✅ |
+| Save models, compare disk sizes | `experiments.csv: size_mb`, `models/` | ✅ |
+| Train/val loss and macro-F1 per epoch, confusion matrix, **all** experiments | `results/runs/*/curves.png`, `confusion_matrix.png` | ✅ |
+| Interpretation of the plots | ANALYSIS.md §6 | ✅ |
+| Images misclassified by most models + explanation | ANALYSIS.md §9, `results/analysis/` | ✅ |
 | 5-fold CV, same seed | `processed_data/splits.json` | ✅ |
-| CPU vs GPU for 3–4 experiments, hardware noted | `results/benchmark.csv`, §5.7 | ⏳ |
-| Bonus: best macro-F1 | §5.5, §5.8 | ⏳ |
+| CPU vs GPU for 3–4 experiments, hardware noted | `results/benchmark.csv`, ANALYSIS.md §10 | ✅ |
+| Bonus: best macro-F1 | ANALYSIS.md §8, §11 | ✅ |
