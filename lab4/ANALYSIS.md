@@ -31,7 +31,7 @@ All quality numbers are **macro-F1** (mean over the 5 classes). "CV F1" = mean �
 - Averaging the 5 fold models adds another **+2.6 points** on the test set (0.848 → 0.874) at no extra training cost,
   because those models already exist from cross-validation.
 - The pretrained ConvNeXt is in a different league (0.972). It is reported separately because it is not
-  "our" architecture (see §9).
+  "our" architecture (see §11).
 
 ---
 
@@ -205,13 +205,13 @@ Runs without augmentation are the cheapest overall (16 s vs 41 s per 5 folds), b
 | Factor | Effect on CV macro-F1 | Effect on cost |
 |---|---|---|
 | Convolutions (0 → 5 layers) | **+22 points** | small (0.19 → 0.44 s / epoch) |
-| Image resolution 64 → 128 px + longer training (stage I) | **+6.4 points** | 3.6× per epoch, ~2× more epochs |
-| Augmentation (none → full) | **+8 points** | more epochs until early stopping |
-| Pooling (at equal depth) | +2–3 points | **4–60× fewer parameters, up to 9× faster** |
 | Activation: avoid sigmoid / tanh | up to +12 points | none |
-| Batch normalisation | +1.4 points | +15 % per epoch |
-| Learning rate (1e-3 vs others) | +1.3–3 points | lower lr → more epochs |
+| Augmentation (none → full) | **+8 points** | more epochs until early stopping |
+| Image resolution 64 → 128 px + longer training (stage I) | **+6.4 points** | 3.6× per epoch, ~2× more epochs |
 | Dropout (only without BN) | +2.8 points | none |
+| Pooling (at equal depth) | +2–3 points | **4–60× fewer parameters, up to 9× faster** |
+| Learning rate (1e-3 vs others) | +1.3–3 points | lower lr → more epochs |
+| Batch normalisation | +1.4 points | +15 % per epoch |
 | Hidden layers / neurons | ≈ 0 (noise) | wider = up to 7× more parameters |
 | L1 / L2 (small) | ≈ 0 (noise); strong L1 −2.6 | none |
 | Recurrence | ≈ 0 to −3 points | fewer parameters (GRU) |

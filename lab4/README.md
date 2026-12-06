@@ -3,7 +3,8 @@
 Requirements: [L4_en.md](L4_en.md) · Decisions and results: [DOCUMENTATION.md](DOCUMENTATION.md) · Original plan: [PLAN.md](PLAN.md)
 
 All experiments run **on one machine with an NVIDIA GPU** (Windows). The code was written and smoke-tested on a Mac. The
-results come back through git and are analysed in notebooks that run on any machine.
+results come back through git and are analysed in [ANALYSIS.md](ANALYSIS.md) (stage-by-stage explanation in
+[STAGES_EXPLAINED.md](STAGES_EXPLAINED.md)), on any machine.
 
 ---
 
@@ -137,6 +138,8 @@ If anything fails, send us the log file from `lab4\results\logs\`.
 | `common.py` | Data download / caching / splits, GPU augmentation, configurable model (`FlowerNet`), training loop with early stopping, plots |
 | `configs.py` | The experiment grid: baseline, stages A–H (one hyperparameter group each), stage I (winners combined), benchmark and bonus configs |
 | `check_env.py` | Environment check (GPU, packages, disk space) |
+| `make_analysis_figures.py` | Re-creates `results/analysis/` (quality-vs-time chart, hardest images) from the committed results |
+| `ANALYSIS.md` / `STAGES_EXPLAINED.md` | Results and their interpretation / plain explanation of every stage A–H |
 | `requirements.txt` | Packages apart from PyTorch |
 | `processed_data/splits.json` | **Fixed** test set and 5 CV folds (seed 42), committed. Every experiment and machine uses the same splits |
 | `results/` | Everything the analysis needs (committed, see below) |
@@ -157,11 +160,17 @@ results/
   final/own_model/         best own model retrained on all CV images, evaluated once on the test set
   final/bonus/             pretrained model (5-fold ensemble) on the test set
   benchmark.csv            CPU vs GPU timings (+ benchmark_hardware.json)
+  analysis/                quality-vs-time chart and hardest images (made by make_analysis_figures.py)
   hardware.json, logs/
 ```
 
 ### Run order for the analysis (any machine, after the results are pulled)
 
-The analysis notebooks (`01_eda` … `05_misclassified`) are added after the results are in. They only read `results/`
-and the cached images, and they create a local venv the same way. On a Mac: `python3.12 -m venv lab4/.venv`, then
-`lab4/.venv/bin/pip install torch torchvision -r lab4/requirements.txt`.
+No GPU and no PyTorch are needed: everything reads only the committed `results/` and `processed_data/splits.json`.
+
+1. [ANALYSIS.md](ANALYSIS.md): all results and their interpretation (stages A–I, time and size, test set, hardest
+   images, CPU vs GPU, bonus). [STAGES_EXPLAINED.md](STAGES_EXPLAINED.md) explains every stage A–H step by step.
+2. To re-create the figures in `results/analysis/` used by ANALYSIS.md §5 and §9:
+   `python lab4/make_analysis_figures.py`. It needs only numpy, pandas, matplotlib and pillow
+   (`pip install -r lab4/requirements.txt`), plus the photos in `lab4/data/` for the image grid
+   (`python lab4/run_all.py --steps prep` downloads them; that step needs PyTorch).

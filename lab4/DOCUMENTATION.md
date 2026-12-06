@@ -26,7 +26,7 @@ and CPU vs GPU time.
 run_all.py (GPU machine, one command, resumable)
   prep → grid (BASE + stages A..H) → combined (stage I) → final (test set) → benchmark (CPU vs GPU) → bonus
                                   │
-                       results/ (committed) ──► analysis notebooks (any machine)
+                       results/ (committed) ──► ANALYSIS.md + make_analysis_figures.py (any machine)
 ```
 
 **Why a script and not notebooks for training:** the run takes hours on someone else's PC. A script runs unattended,
@@ -171,6 +171,7 @@ with the instructor that pretrained models count for the bonus.**
 | 2026-12-01 | Full run on the teammate's RTX 4060 Laptop GPU (one crash of the PC, resumed from the saved summaries) |
 | 2026-12-02 | Results analysed in ANALYSIS.md; extra outputs (hardest images, quality-vs-time chart) in `results/analysis/` |
 | 2026-12-06 | STAGES_EXPLAINED.md added: plain explanation of every stage A–H (hyperparameters, variants, results) |
+| 2026-12-06 | `make_analysis_figures.py` committed: re-creates `results/analysis/` (f1_vs_time.png, hardest_images.json / .png) from the committed results only |
 
 ---
 
