@@ -40,12 +40,30 @@ test set, seed 42) and reuses `lab4/common.py` (data cache, GPU augmentation, pl
 | exp_id | CV macro-F1 | CV with TTA | Same folds in lab4 |
 |---|---|---|---|
 | `S_flowernet_recipe_128` | 0.866 ± 0.011 | 0.867 | 0.839 (`I_combined_128_long`) |
-| `S_resflownet_160` | **0.870 ± 0.012** | **0.872** | 0.839 |
+| `S_resflownet_160` | 0.870 ± 0.012 | 0.872 | 0.839 |
+| `S_resflownet_large_192` | **0.877 ± 0.014** | **0.876** | 0.839 |
 
-- Same architecture, new recipe only: **+2.7 points**. All folds still improved until epoch 89–99 of 100.
-- ResFlowerNet (residual blocks + global average pooling, 160 px) adds only **+0.4 points** on top of that, which is
-  within the fold noise (it was ahead on folds 0–1, tied on folds 2–4). It is 6× larger (7.7 M parameters, 29 MB) and
-  4× slower (7.8 min per fold vs 2 min).
+Per fold (macro-F1 without TTA):
+
+| Fold | lab4 | `S_flowernet_recipe_128` | `S_resflownet_160` | `S_resflownet_large_192` |
+|---|---|---|---|---|
+| 0 | 0.829 | 0.855 | 0.882 | **0.882** |
+| 1 | 0.865 | 0.887 | 0.886 | **0.901** |
+| 2 | 0.819 | 0.860 | 0.854 | **0.868** |
+| 3 | 0.842 | 0.863 | 0.864 | 0.863 |
+| 4 | 0.843 | 0.867 | 0.864 | **0.869** |
+
+- **The recipe gives most of the gain.** Same architecture, new recipe only: **+2.7 points**. All its folds still
+  improved until epoch 89–99 of 100.
+- **ResFlowerNet adds a little on top.** At 160 px (7.7 M parameters): +0.4 points, within the fold noise. The large
+  version at 192 px (12.3 M parameters, 47 MB) adds +1.0 points and is ahead of or tied with the other two on every
+  fold. It is the best model trained from scratch: **+3.7 points over lab4**.
+- **Cost:** 2 min per fold (FlowerNet, 128 px) → 7.8 min (ResFlowerNet, 160 px) → 16 min (ResFlowerNet-L, 192 px)
+  on the RTX 4060 Laptop GPU. 4 of the 15 scratch folds ended by early stopping; the others ran the full 100 epochs.
+- **TTA (mirror average) does not help the scratch models:** between −1.1 and +1.0 points per fold, ≈ 0 on average.
+  They are trained with random flips, so they already treat an image and its mirror nearly the same.
+- **Fold 2 is the hardest fold for every model.** It is not the class balance (all folds are stratified), but the
+  photos: fold 2 holds 21 of the 70 images that all 58 lab4 models got wrong (folds 0, 1, 3, 4: 10–13 each).
 
 The other experiments, the test-set results and the chosen ensembles follow when the run is finished.
 
