@@ -39,9 +39,13 @@ test set, seed 42) and reuses `lab4/common.py` (data cache, GPU augmentation, pl
 
 | exp_id | CV macro-F1 | CV with TTA | Same folds in lab4 |
 |---|---|---|---|
-| `S_flowernet_recipe_128` | **0.866 ± 0.011** | 0.867 | 0.839 (`I_combined_128_long`) |
+| `S_flowernet_recipe_128` | 0.866 ± 0.011 | 0.867 | 0.839 (`I_combined_128_long`) |
+| `S_resflownet_160` | **0.870 ± 0.012** | **0.872** | 0.839 |
 
-Same architecture, new recipe only: **+2.7 points**. All folds still improved until epoch 89–99 of 100.
+- Same architecture, new recipe only: **+2.7 points**. All folds still improved until epoch 89–99 of 100.
+- ResFlowerNet (residual blocks + global average pooling, 160 px) adds only **+0.4 points** on top of that, which is
+  within the fold noise (it was ahead on folds 0–1, tied on folds 2–4). It is 6× larger (7.7 M parameters, 29 MB) and
+  4× slower (7.8 min per fold vs 2 min).
 
 The other experiments, the test-set results and the chosen ensembles follow when the run is finished.
 
