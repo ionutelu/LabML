@@ -1,0 +1,8 @@
+# Fold weights (several GB) and smoke-test output stay local; lab4/.gitignore already ignores models/ and *.pt
+models/
+models_smoke/
+results_smoke/
+
+# lab4/.gitignore only re-includes lab4/results/*.csv - the boost tables must be committed too
+!results/*.csv
+!results/**/*.csv
