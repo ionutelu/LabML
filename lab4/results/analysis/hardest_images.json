@@ -1,0 +1,562 @@
+[
+ {
+  "i": 51,
+  "path": "daisy/1344985627_c3115e2d71_n.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "daisy"
+ },
+ {
+  "i": 92,
+  "path": "daisy/144603918_b9de002f60_m.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "tulips"
+ },
+ {
+  "i": 139,
+  "path": "daisy/1656856503_447e5b0f03.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "daisy"
+ },
+ {
+  "i": 158,
+  "path": "daisy/18203367608_07a04e98a4_n.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "daisy"
+ },
+ {
+  "i": 258,
+  "path": "daisy/267148092_4bb874af58.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 306,
+  "path": "daisy/3546455114_cd2dea5e02.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "daisy"
+ },
+ {
+  "i": 365,
+  "path": "daisy/4318007511_e9f4311936_n.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "daisy"
+ },
+ {
+  "i": 367,
+  "path": "daisy/4333085242_bbeb3e2841_m.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "daisy"
+ },
+ {
+  "i": 410,
+  "path": "daisy/476856232_7c35952f40_n.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 423,
+  "path": "daisy/4897587985_f9293ea1ed.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "daisy"
+ },
+ {
+  "i": 433,
+  "path": "daisy/506493250_e9ca42fe3d.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "daisy"
+ },
+ {
+  "i": 441,
+  "path": "daisy/512177035_70afc925c8.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 480,
+  "path": "daisy/5673728_71b8cb57eb.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 535,
+  "path": "daisy/7066602021_2647457985_m.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "daisy"
+ },
+ {
+  "i": 567,
+  "path": "daisy/8021540573_c56cf9070d_n.jpg",
+  "true": "daisy",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "daisy"
+ },
+ {
+  "i": 647,
+  "path": "dandelion/1080179756_5f05350a59.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 677,
+  "path": "dandelion/13651218133_b6eb8e7ed2_m.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 689,
+  "path": "dandelion/13897156242_dca5d93075_m.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 750,
+  "path": "dandelion/14439618952_470224b89b_n.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 825,
+  "path": "dandelion/16970837587_4a9d8500d7.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 973,
+  "path": "dandelion/2465442759_d4532a57a3.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 1015,
+  "path": "dandelion/2597655841_07fb2955a4.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "dandelion"
+ },
+ {
+  "i": 1375,
+  "path": "dandelion/7222962522_36952a67b6_n.jpg",
+  "true": "dandelion",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "tulips"
+ },
+ {
+  "i": 1562,
+  "path": "roses/13235124703_a7e1266e44.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "roses"
+ },
+ {
+  "i": 1598,
+  "path": "roses/14747962886_2bff6bb323_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "roses"
+ },
+ {
+  "i": 1626,
+  "path": "roses/15333843782_060cef3030.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "roses"
+ },
+ {
+  "i": 1634,
+  "path": "roses/15602874619_03fd934bed.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "roses"
+ },
+ {
+  "i": 1638,
+  "path": "roses/15697872479_ed48e9dd73_n.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "roses"
+ },
+ {
+  "i": 1666,
+  "path": "roses/16157873719_bf0bdf8558_n.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "roses"
+ },
+ {
+  "i": 1673,
+  "path": "roses/16374919860_4e445de29f_n.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "roses"
+ },
+ {
+  "i": 1685,
+  "path": "roses/16666836810_216f50e9c3_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 1696,
+  "path": "roses/17090993740_fcc8b60b81.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ },
+ {
+  "i": 1801,
+  "path": "roses/2788276815_8f730bd942.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "roses"
+ },
+ {
+  "i": 1804,
+  "path": "roses/2892056920_918c52889b_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 1814,
+  "path": "roses/3045046293_57f6d52065_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 1917,
+  "path": "roses/4558025386_2c47314528.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "tulips"
+ },
+ {
+  "i": 2039,
+  "path": "roses/6158504080_b844a9ae05.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 2057,
+  "path": "roses/6676529655_9672b6f955_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "roses"
+ },
+ {
+  "i": 2060,
+  "path": "roses/6732261031_861a1026fa_n.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 2078,
+  "path": "roses/7316409504_7cf3707f8a_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "roses"
+ },
+ {
+  "i": 2114,
+  "path": "roses/8523394349_61b31fdd8f_m.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "roses"
+ },
+ {
+  "i": 2127,
+  "path": "roses/8692040971_826614516f_n.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "roses"
+ },
+ {
+  "i": 2135,
+  "path": "roses/8853083579_dd1dfa3188.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "roses"
+ },
+ {
+  "i": 2139,
+  "path": "roses/898102603_2d5152f09a.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "roses"
+ },
+ {
+  "i": 2146,
+  "path": "roses/9164924345_6b63637acf.jpg",
+  "true": "roses",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 2204,
+  "path": "sunflowers/13354458753_7b586f7c95_n.jpg",
+  "true": "sunflowers",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "roses"
+ },
+ {
+  "i": 2257,
+  "path": "sunflowers/15054750690_198b6ab0f2_n.jpg",
+  "true": "sunflowers",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 2503,
+  "path": "sunflowers/3784815653_5df39aa9c2_m.jpg",
+  "true": "sunflowers",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 2559,
+  "path": "sunflowers/4745985619_249078cafa_n.jpg",
+  "true": "sunflowers",
+  "wrong_frac": 1.0,
+  "most_pred": "tulips",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 2695,
+  "path": "sunflowers/5994586159_1dd99d66b4_n.jpg",
+  "true": "sunflowers",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "sunflowers"
+ },
+ {
+  "i": 2933,
+  "path": "tulips/13471563274_471fc1db33_m.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3041,
+  "path": "tulips/14087860553_bf4f8ec56d.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3061,
+  "path": "tulips/14116826873_d4bab623bf_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3071,
+  "path": "tulips/142235914_5419ff8a4a.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "sunflowers",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3120,
+  "path": "tulips/15922772266_1167a06620.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "roses"
+ },
+ {
+  "i": 3126,
+  "path": "tulips/16110795216_b3e44697b4_m.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3131,
+  "path": "tulips/16265883604_92be82b973.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "roses"
+ },
+ {
+  "i": 3279,
+  "path": "tulips/3430229687_32645b5738.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3292,
+  "path": "tulips/3501996215_1c6d1a3386_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3433,
+  "path": "tulips/5628970369_54eb9ed31c_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3443,
+  "path": "tulips/5661431592_cea1108261_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3475,
+  "path": "tulips/5757091018_cdfd79dfa6_m.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3485,
+  "path": "tulips/6267021825_a8316e0dcc_m.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "roses"
+ },
+ {
+  "i": 3509,
+  "path": "tulips/6982913043_3b873c6a25.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3514,
+  "path": "tulips/7003964080_4566470798_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3530,
+  "path": "tulips/7145978709_2d1596f462.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "roses"
+ },
+ {
+  "i": 3533,
+  "path": "tulips/7166552648_28b6dce578.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "roses",
+  "bonus": "roses"
+ },
+ {
+  "i": 3537,
+  "path": "tulips/7166570828_7c26ca5766_n.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3577,
+  "path": "tulips/8605564823_7a59d3d92a.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "daisy",
+  "bonus": "tulips"
+ },
+ {
+  "i": 3650,
+  "path": "tulips/8838354855_c474fc66a3_m.jpg",
+  "true": "tulips",
+  "wrong_frac": 1.0,
+  "most_pred": "dandelion",
+  "bonus": "tulips"
+ }
+]
