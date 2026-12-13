@@ -1,0 +1,141 @@
+{
+ "config": {
+  "cell": "LSTM",
+  "window": 72,
+  "layers": 1,
+  "hidden": 64,
+  "dense": 128,
+  "dropout": 0.07261658145345012,
+  "lr": 0.0009836162684900027,
+  "batch_size": 64,
+  "shortcut": false
+ },
+ "epochs": 7,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "results": [
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 141.93363075738705,
+   "RMSE": 207.36974054638998,
+   "WAPE %": 3.843532036712615
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 173.01161671215792,
+   "RMSE": 266.04599235578956,
+   "WAPE %": 4.685117177713101
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 153.07842961218543,
+   "RMSE": 259.08159720826325,
+   "WAPE %": 4.1453307803405846
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 176.84312464227446,
+   "RMSE": 235.63113671496205,
+   "WAPE %": 7.193252870895695
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 222.08761127836692,
+   "RMSE": 276.22419027582447,
+   "WAPE %": 9.033612986934234
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 232.96343663642884,
+   "RMSE": 301.65227387659326,
+   "WAPE %": 9.475996948077713
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 368.60499807039304,
+   "RMSE": 567.8681060954971,
+   "WAPE %": 15.862506641006691
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 685.4784211704109,
+   "RMSE": 1056.9785640799796,
+   "WAPE %": 29.498802417231236
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 600.5385491269016,
+   "RMSE": 894.9825728203112,
+   "WAPE %": 25.843509376090438
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 131.69501659999847,
+   "RMSE": 204.0587277063962,
+   "WAPE %": 3.6074252268605225
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 160.65588359404384,
+   "RMSE": 238.34437138112906,
+   "WAPE %": 4.400729065405867
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 149.51359754607822,
+   "RMSE": 229.39080655016755,
+   "WAPE %": 4.095516576641674
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 159.94816124640593,
+   "RMSE": 250.84986363464955,
+   "WAPE %": 5.84854773558828
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 244.00132276578924,
+   "RMSE": 375.0470646370042,
+   "WAPE %": 8.921974298560235
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 231.40537786983182,
+   "RMSE": 346.1912932254837,
+   "WAPE %": 8.461400169887643
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "config": {
+  "window": 168,
+  "n_layers": 2,
+  "filters": 64,
+  "kernel": 3,
+  "dense": 128,
+  "dropout": 0.0969034417161161,
+  "lr": 0.001068089440686891,
+  "batch_size": 64,
+  "shortcut": true
+ },
+ "epochs": 3,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "results": [
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 145.14442934152643,
+   "RMSE": 237.63043880211836,
+   "WAPE %": 3.9304797682383854
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 161.02673649130838,
+   "RMSE": 257.8396641250119,
+   "WAPE %": 4.360569212307086
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 166.49780892885883,
+   "RMSE": 272.2072688888299,
+   "WAPE %": 4.508724671141539
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 176.4707100758329,
+   "RMSE": 219.40270729984053,
+   "WAPE %": 7.178104574038589
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 222.01957176370192,
+   "RMSE": 281.55598104250686,
+   "WAPE %": 9.03084541858693
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 212.73280002125853,
+   "RMSE": 265.9274922436427,
+   "WAPE %": 8.653097639967806
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 305.72172464338746,
+   "RMSE": 433.88557292040275,
+   "WAPE %": 13.156394820586874
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 595.7558628343905,
+   "RMSE": 874.2558507785284,
+   "WAPE %": 25.637691784158818
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 449.8503474025692,
+   "RMSE": 624.3116565868212,
+   "WAPE %": 19.358810001186406
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 130.08865298623238,
+   "RMSE": 204.8914804838366,
+   "WAPE %": 3.5634232837846396
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 145.36425823507966,
+   "RMSE": 226.51965406921713,
+   "WAPE %": 3.9818567610180926
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 143.34918975766314,
+   "RMSE": 221.18149566227703,
+   "WAPE %": 3.926659464666609
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 151.59303295292148,
+   "RMSE": 231.92038531757504,
+   "WAPE %": 5.543040211896718
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 209.57654394739927,
+   "RMSE": 326.5973081390715,
+   "WAPE %": 7.663222959141844
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 208.7451143751594,
+   "RMSE": 298.57883619155336,
+   "WAPE %": 7.6328215121722005
+  }
+ ]
+}

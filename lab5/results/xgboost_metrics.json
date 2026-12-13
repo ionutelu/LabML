@@ -1,0 +1,175 @@
+{
+ "feature_groups": [
+  "calendar",
+  "lags"
+ ],
+ "tuning": {
+  "1": {
+   "params": {
+    "max_depth": 9,
+    "learning_rate": 0.015078551785511233,
+    "min_child_weight": 17,
+    "subsample": 0.8584851131927834,
+    "colsample_bytree": 0.8639189151866711,
+    "reg_lambda": 0.057640838705996456,
+    "reg_alpha": 0.1963975840687831,
+    "objective": "reg:absoluteerror"
+   },
+   "n_trees": 509,
+   "val_MAE": 119.0145439500209,
+   "default_val_MAE": 124.83598137901113
+  },
+  "6": {
+   "params": {
+    "max_depth": 10,
+    "learning_rate": 0.02453149694154994,
+    "min_child_weight": 18,
+    "subsample": 0.8394529021820268,
+    "colsample_bytree": 0.5267207282619779,
+    "reg_lambda": 0.2999638090714448,
+    "reg_alpha": 0.0022610951451360103,
+    "objective": "reg:absoluteerror"
+   },
+   "n_trees": 493,
+   "val_MAE": 160.46197996286972,
+   "default_val_MAE": 166.70401901619604
+  },
+  "24": {
+   "params": {
+    "max_depth": 9,
+    "learning_rate": 0.014805362381900259,
+    "min_child_weight": 20,
+    "subsample": 0.8076908623588668,
+    "colsample_bytree": 0.8546098711882766,
+    "reg_lambda": 0.0326214250511688,
+    "reg_alpha": 0.03948899998434371,
+    "objective": "reg:absoluteerror"
+   },
+   "n_trees": 437,
+   "val_MAE": 168.51628583087452,
+   "default_val_MAE": 178.0377574135018
+  }
+ },
+ "results": [
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 147.51742804590472,
+   "RMSE": 227.77774933074616,
+   "WAPE %": 3.99474006014162
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 169.02314162852053,
+   "RMSE": 262.28539507385653,
+   "WAPE %": 4.577110134704427
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 157.01067279380246,
+   "RMSE": 262.23735546632275,
+   "WAPE %": 4.251815075599151
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 172.29367433085758,
+   "RMSE": 245.67915033144644,
+   "WAPE %": 7.008199894819894
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 181.81527746961282,
+   "RMSE": 227.8322666711944,
+   "WAPE %": 7.395499651324013
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 187.03072718868626,
+   "RMSE": 241.20680495197385,
+   "WAPE %": 7.607642751264292
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 143.65798921134618,
+   "RMSE": 216.0967382149389,
+   "WAPE %": 6.182161988653951
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 400.64212444597507,
+   "RMSE": 544.1043461215576,
+   "WAPE %": 17.241188787346964
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 342.4597300309362,
+   "RMSE": 464.41148092362545,
+   "WAPE %": 14.737374073413068
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 121.25873815436344,
+   "RMSE": 197.39938479752544,
+   "WAPE %": 3.321551887752527
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 143.4192863977864,
+   "RMSE": 223.33606502682935,
+   "WAPE %": 3.9285795706389317
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 141.86017964800294,
+   "RMSE": 222.32938055517565,
+   "WAPE %": 3.885872100259695
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 128.66073034725343,
+   "RMSE": 202.6931396627236,
+   "WAPE %": 4.704514370579997
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 203.0831624523621,
+   "RMSE": 287.54327092380834,
+   "WAPE %": 7.425790710198352
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 196.28994699832577,
+   "RMSE": 276.6235928191814,
+   "WAPE %": 7.177394951525882
+  }
+ ]
+}
