@@ -1,0 +1,875 @@
+{
+ "linear_weights": {
+  "1": {
+   "SARIMAX": 0.0,
+   "XGBoost": 0.7305,
+   "CNN": 0.1944,
+   "LSTM": 0.0751
+  },
+  "6": {
+   "SARIMAX": 0.0,
+   "XGBoost": 0.6407,
+   "CNN": 0.2894,
+   "LSTM": 0.0699
+  },
+  "24": {
+   "SARIMAX": 0.0,
+   "XGBoost": 0.6621,
+   "CNN": 0.2244,
+   "LSTM": 0.1135
+  }
+ },
+ "boosting_params": {
+  "max_depth": 3,
+  "trees": 200,
+  "min_samples_leaf": 50
+ },
+ "july_cv": {
+  "XGBoost alone": 149.33093658125506,
+  "simple average": 151.51736632609678,
+  "1. linear stacking": 148.2065392833707,
+  "2. gradient boosting": 150.07011000902946
+ },
+ "results": [
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "SARIMAX",
+   "MAE": 137.72249524584444,
+   "RMSE": 214.39462214971118,
+   "WAPE %": 3.7294953974525447
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 147.51742804590472,
+   "RMSE": 227.77774933074616,
+   "WAPE %": 3.99474006014162
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 145.14442934152643,
+   "RMSE": 237.63043880211836,
+   "WAPE %": 3.9304797682383854
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 141.93363075738705,
+   "RMSE": 207.36974054638998,
+   "WAPE %": 3.843532036712615
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "average",
+   "MAE": 136.13062537275127,
+   "RMSE": 214.4085003938812,
+   "WAPE %": 3.686387905430659
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "1. linear",
+   "MAE": 143.65414576187325,
+   "RMSE": 221.85116628366765,
+   "WAPE %": 3.890123211081226
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "1 h",
+   "model": "2. boosting",
+   "MAE": 133.59247283707379,
+   "RMSE": 208.56282989204138,
+   "WAPE %": 3.617655283479945
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "SARIMAX",
+   "MAE": 157.7709716746192,
+   "RMSE": 247.4781452472282,
+   "WAPE %": 4.272403804924979
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 169.02314162852053,
+   "RMSE": 262.28539507385653,
+   "WAPE %": 4.577110134704427
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 161.02673649130838,
+   "RMSE": 257.8396641250119,
+   "WAPE %": 4.360569212307086
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 173.01161671215792,
+   "RMSE": 266.04599235578956,
+   "WAPE %": 4.685117177713101
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "average",
+   "MAE": 156.9928581868743,
+   "RMSE": 253.43934907947593,
+   "WAPE %": 4.251332659894821
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "1. linear",
+   "MAE": 162.3571849670011,
+   "RMSE": 258.19874589605234,
+   "WAPE %": 4.396597469403259
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "6 h",
+   "model": "2. boosting",
+   "MAE": 157.42570685954243,
+   "RMSE": 256.257353709933,
+   "WAPE %": 4.263054108374444
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "SARIMAX",
+   "MAE": 143.5570013960107,
+   "RMSE": 236.35398279988155,
+   "WAPE %": 3.8874925626550105
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 157.01067279380243,
+   "RMSE": 262.2373554663227,
+   "WAPE %": 4.251815075599149
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 166.49780892885883,
+   "RMSE": 272.2072688888299,
+   "WAPE %": 4.508724671141539
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 153.07842961218543,
+   "RMSE": 259.08159720826325,
+   "WAPE %": 4.1453307803405846
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "average",
+   "MAE": 147.76550837175765,
+   "RMSE": 253.93215017000728,
+   "WAPE %": 4.00145802173399
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "1. linear",
+   "MAE": 152.92962023773836,
+   "RMSE": 261.68475087090445,
+   "WAPE %": 4.141301054651202
+  },
+  {
+   "case": "workday 2018-09-26",
+   "horizon": "24 h",
+   "model": "2. boosting",
+   "MAE": 151.31750883066113,
+   "RMSE": 258.86204974053436,
+   "WAPE %": 4.097645426264983
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "SARIMAX",
+   "MAE": 179.13407079197654,
+   "RMSE": 240.92682808644457,
+   "WAPE %": 7.286439162428074
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 172.29367433085756,
+   "RMSE": 245.67915033144638,
+   "WAPE %": 7.008199894819892
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 176.4707100758329,
+   "RMSE": 219.40270729984053,
+   "WAPE %": 7.178104574038589
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 176.84312464227446,
+   "RMSE": 235.63113671496205,
+   "WAPE %": 7.193252870895695
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "average",
+   "MAE": 167.4160687326022,
+   "RMSE": 226.01282387388966,
+   "WAPE %": 6.809798907822405
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "1. linear",
+   "MAE": 164.74234194658263,
+   "RMSE": 234.36859111104053,
+   "WAPE %": 6.701042670233688
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "1 h",
+   "model": "2. boosting",
+   "MAE": 166.31062564605247,
+   "RMSE": 233.92763269489882,
+   "WAPE %": 6.764834017770723
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "SARIMAX",
+   "MAE": 192.3385597957682,
+   "RMSE": 250.4138372796082,
+   "WAPE %": 7.823543608118971
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 181.81527746961277,
+   "RMSE": 227.8322666711944,
+   "WAPE %": 7.395499651324012
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 222.01957176370192,
+   "RMSE": 281.55598104250686,
+   "WAPE %": 9.03084541858693
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 222.08761127836692,
+   "RMSE": 276.22419027582447,
+   "WAPE %": 9.033612986934234
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "average",
+   "MAE": 189.11093762498842,
+   "RMSE": 238.39103859398324,
+   "WAPE %": 7.692257178448082
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "1. linear",
+   "MAE": 184.34453075261342,
+   "RMSE": 236.30409628127163,
+   "WAPE %": 7.498379299463963
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "6 h",
+   "model": "2. boosting",
+   "MAE": 173.3712673682594,
+   "RMSE": 223.52183098678762,
+   "WAPE %": 7.0520319591177145
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "SARIMAX",
+   "MAE": 198.5485973389707,
+   "RMSE": 238.84712102314,
+   "WAPE %": 8.076142460782158
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 187.03072718868626,
+   "RMSE": 241.20680495197382,
+   "WAPE %": 7.607642751264292
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 212.73280002125853,
+   "RMSE": 265.9274922436427,
+   "WAPE %": 8.653097639967806
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 232.96343663642884,
+   "RMSE": 301.65227387659326,
+   "WAPE %": 9.475996948077713
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "average",
+   "MAE": 197.38713316554026,
+   "RMSE": 246.37266105172904,
+   "WAPE %": 8.028898862723873
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "1. linear",
+   "MAE": 187.20317968350014,
+   "RMSE": 241.85291979255632,
+   "WAPE %": 7.6146574113248535
+  },
+  {
+   "case": "non-workday 2018-09-16",
+   "horizon": "24 h",
+   "model": "2. boosting",
+   "MAE": 166.77405279292157,
+   "RMSE": 217.01044326372843,
+   "WAPE %": 6.783684333051061
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "SARIMAX",
+   "MAE": 110.42406002153132,
+   "RMSE": 171.5627212193959,
+   "WAPE %": 4.751976762626414
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 143.65798921134618,
+   "RMSE": 216.09673821493885,
+   "WAPE %": 6.182161988653951
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 305.72172464338746,
+   "RMSE": 433.88557292040275,
+   "WAPE %": 13.156394820586874
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 368.60499807039304,
+   "RMSE": 567.8681060954971,
+   "WAPE %": 15.862506641006691
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "average",
+   "MAE": 216.8000472074194,
+   "RMSE": 307.1726640608126,
+   "WAPE %": 9.329749207419876
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "1. linear",
+   "MAE": 181.87959163283188,
+   "RMSE": 257.01736496128564,
+   "WAPE %": 7.826986191837843
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "1 h",
+   "model": "2. boosting",
+   "MAE": 258.77870786497124,
+   "RMSE": 301.9880394220714,
+   "WAPE %": 11.136254238406508
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "SARIMAX",
+   "MAE": 171.28625396094117,
+   "RMSE": 195.52437430051407,
+   "WAPE %": 7.371113672337437
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 400.642124445975,
+   "RMSE": 544.1043461215576,
+   "WAPE %": 17.24118878734696
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 595.7558628343905,
+   "RMSE": 874.2558507785284,
+   "WAPE %": 25.637691784158818
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 685.4784211704109,
+   "RMSE": 1056.9785640799796,
+   "WAPE %": 29.498802417231236
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "average",
+   "MAE": 433.68344866676307,
+   "RMSE": 636.6330109825209,
+   "WAPE %": 18.66308547248039
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "1. linear",
+   "MAE": 455.65092666559593,
+   "RMSE": 663.215258729969,
+   "WAPE %": 19.608431486416176
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "6 h",
+   "model": "2. boosting",
+   "MAE": 337.0180698201343,
+   "RMSE": 430.21415620232574,
+   "WAPE %": 14.503198270904113
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "SARIMAX",
+   "MAE": 191.88129249245503,
+   "RMSE": 222.2267145845848,
+   "WAPE %": 8.257398278319743
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 342.4597300309362,
+   "RMSE": 464.4114809236254,
+   "WAPE %": 14.737374073413068
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 449.8503474025692,
+   "RMSE": 624.3116565868212,
+   "WAPE %": 19.358810001186406
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 600.5385491269016,
+   "RMSE": 894.9825728203112,
+   "WAPE %": 25.843509376090438
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "average",
+   "MAE": 388.9033961641132,
+   "RMSE": 526.4976898314129,
+   "WAPE %": 16.736025655260384
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "1. linear",
+   "MAE": 387.09606847813393,
+   "RMSE": 535.8675093397485,
+   "WAPE %": 16.658249315896025
+  },
+  {
+   "case": "holiday (extra) 2018-09-03",
+   "horizon": "24 h",
+   "model": "2. boosting",
+   "MAE": 236.67578234005023,
+   "RMSE": 301.5362938479536,
+   "WAPE %": 10.185079390642292
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "SARIMAX",
+   "MAE": 124.48937929623871,
+   "RMSE": 199.49515777333957,
+   "WAPE %": 3.410046476652062
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 121.25873815436344,
+   "RMSE": 197.39938479752544,
+   "WAPE %": 3.321551887752527
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 130.08865298623238,
+   "RMSE": 204.8914804838366,
+   "WAPE %": 3.5634232837846396
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 131.69501659999847,
+   "RMSE": 204.0587277063962,
+   "WAPE %": 3.6074252268605225
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "average",
+   "MAE": 121.48996775210314,
+   "RMSE": 195.48100744698195,
+   "WAPE %": 3.3278857909298702
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "1. linear",
+   "MAE": 120.77133682268581,
+   "RMSE": 195.96158812076257,
+   "WAPE %": 3.30820085971143
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "1 h",
+   "model": "2. boosting",
+   "MAE": 120.90651201343302,
+   "RMSE": 196.91408733000318,
+   "WAPE %": 3.311903614802219
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "SARIMAX",
+   "MAE": 150.76574947878964,
+   "RMSE": 226.85884535122474,
+   "WAPE %": 4.12981585831947
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 143.4192863977864,
+   "RMSE": 223.33606502682932,
+   "WAPE %": 3.9285795706389317
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 145.36425823507966,
+   "RMSE": 226.51965406921713,
+   "WAPE %": 3.9818567610180926
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 160.65588359404384,
+   "RMSE": 238.34437138112906,
+   "WAPE %": 4.400729065405867
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "average",
+   "MAE": 143.76704420622937,
+   "RMSE": 222.0291318474559,
+   "WAPE %": 3.9381054458269444
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "1. linear",
+   "MAE": 141.15466651294344,
+   "RMSE": 221.33425071045676,
+   "WAPE %": 3.8665464951836483
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "6 h",
+   "model": "2. boosting",
+   "MAE": 142.86822971051694,
+   "RMSE": 225.90243610990495,
+   "WAPE %": 3.913484878019514
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "SARIMAX",
+   "MAE": 148.43562024866014,
+   "RMSE": 224.2477395787813,
+   "WAPE %": 4.065988333302746
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 141.86017964800294,
+   "RMSE": 222.32938055517565,
+   "WAPE %": 3.885872100259695
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 143.34918975766314,
+   "RMSE": 221.18149566227703,
+   "WAPE %": 3.926659464666609
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 149.51359754607822,
+   "RMSE": 229.39080655016755,
+   "WAPE %": 4.095516576641674
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "average",
+   "MAE": 140.2765013355735,
+   "RMSE": 217.13107457702645,
+   "WAPE %": 3.842491559044214
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "1. linear",
+   "MAE": 139.60858683832726,
+   "RMSE": 219.00394485742765,
+   "WAPE %": 3.8241958659423987
+  },
+  {
+   "case": "test period: all workdays",
+   "horizon": "24 h",
+   "model": "2. boosting",
+   "MAE": 141.31071807936408,
+   "RMSE": 223.84851771896209,
+   "WAPE %": 3.870821101557758
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "SARIMAX",
+   "MAE": 138.1801273595865,
+   "RMSE": 209.08043156977325,
+   "WAPE %": 5.05259369457346
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "XGBoost",
+   "MAE": 128.66073034725343,
+   "RMSE": 202.6931396627236,
+   "WAPE %": 4.704514370579998
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "CNN",
+   "MAE": 151.59303295292148,
+   "RMSE": 231.92038531757504,
+   "WAPE %": 5.543040211896718
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "LSTM",
+   "MAE": 159.94816124640593,
+   "RMSE": 250.84986363464955,
+   "WAPE %": 5.84854773558828
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "average",
+   "MAE": 135.32263084623065,
+   "RMSE": 210.5979856284284,
+   "WAPE %": 4.9481085624381
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "1. linear",
+   "MAE": 130.02971121669904,
+   "RMSE": 204.62478418909356,
+   "WAPE %": 4.754571525983776
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "1 h",
+   "model": "2. boosting",
+   "MAE": 143.3546534330013,
+   "RMSE": 215.64491796348744,
+   "WAPE %": 5.241801638657235
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "SARIMAX",
+   "MAE": 218.62671438647277,
+   "RMSE": 298.52839993517347,
+   "WAPE %": 7.994144886694297
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "XGBoost",
+   "MAE": 203.0831624523621,
+   "RMSE": 287.54327092380834,
+   "WAPE %": 7.425790710198352
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "CNN",
+   "MAE": 209.57654394739927,
+   "RMSE": 326.5973081390715,
+   "WAPE %": 7.663222959141844
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "LSTM",
+   "MAE": 244.00132276578924,
+   "RMSE": 375.0470646370042,
+   "WAPE %": 8.921974298560235
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "average",
+   "MAE": 206.9003709874855,
+   "RMSE": 298.7296690759835,
+   "WAPE %": 7.565367971733553
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "1. linear",
+   "MAE": 200.3803439240596,
+   "RMSE": 295.79499415225655,
+   "WAPE %": 7.326961420382025
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "6 h",
+   "model": "2. boosting",
+   "MAE": 200.24465381024206,
+   "RMSE": 279.04146126713545,
+   "WAPE %": 7.321999874705443
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "SARIMAX",
+   "MAE": 215.23890809617978,
+   "RMSE": 292.8183533010137,
+   "WAPE %": 7.870268834270156
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "XGBoost",
+   "MAE": 196.28994699832577,
+   "RMSE": 276.6235928191814,
+   "WAPE %": 7.177394951525882
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "CNN",
+   "MAE": 208.7451143751594,
+   "RMSE": 298.57883619155336,
+   "WAPE %": 7.6328215121722005
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "LSTM",
+   "MAE": 231.40537786983182,
+   "RMSE": 346.1912932254837,
+   "WAPE %": 8.461400169887643
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "average",
+   "MAE": 204.66465756720706,
+   "RMSE": 287.24670034951816,
+   "WAPE %": 7.483618506408659
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "1. linear",
+   "MAE": 197.88137204835175,
+   "RMSE": 282.08803377071547,
+   "WAPE %": 7.235585838499252
+  },
+  {
+   "case": "test period: all non-workdays",
+   "horizon": "24 h",
+   "model": "2. boosting",
+   "MAE": 190.45111110555044,
+   "RMSE": 263.0814910130701,
+   "WAPE %": 6.963896339393946
+  }
+ ]
+}
